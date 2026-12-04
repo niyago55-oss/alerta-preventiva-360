@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Alerta Preventiva 360 | MetalMecánica Andina</title>
+<title>ALERTA SST 360 | MetalMecánica Andina</title>
 <style>
 :root{--n:#1f2f3c;--t:#17783f;--tl:#ffc20e;--y:#ffc20e;--o:#f26b1d;--bl:#1565c0;--bg:#f1f4f6;--ink:#172b3d;--mut:#586b7c;--line:#d9e1e7;--red:#c62828;--redbg:#fde8e6;--amb:#7a5a00;--ambbg:#fff1c2;--grn:#17603a;--grnbg:#e1f3ea}
 *{box-sizing:border-box}
@@ -107,6 +107,39 @@ dialog::backdrop{background:rgba(16,43,70,.5)}
 dialog textarea{min-height:230px;font-family:ui-monospace,Consolas,monospace;font-size:13px}
 @media(max-width:800px){.hwrap{flex-direction:column;align-items:stretch}.banner svg{width:64px;height:86px}.stats{grid-template-columns:1fr 1fr}.grid,.gestion .grid,.filters,.cols2{grid-template-columns:1fr}.full{grid-column:auto}.steps,.kpis{grid-template-columns:1fr 1fr}h1{font-size:28px}.bar{grid-template-columns:110px 1fr 24px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+.alerts{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 0}
+.chip{font-size:13px;font-weight:bold;padding:5px 11px;border-radius:20px;display:inline-block}
+.chip.r{background:var(--redbg);color:#8d2a24}.chip.g{background:var(--grnbg);color:var(--grn)}.chip.a{background:var(--ambbg);color:var(--amb)}.chip.n{background:#e9eef2;color:#42586a}
+.stats .stat:nth-child(4){border-top:5px solid var(--o)}
+.colstrip{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}
+.colstrip button{padding:8px 12px;font-size:13px}
+.colstrip button[aria-pressed="true"]{background:var(--n);color:#fff;border-color:var(--n)}
+.inds{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:10px 0}
+.ind{background:#f7f9fa;border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:6px}
+.ind h4{margin:0;font-size:14px;color:var(--n)}
+.ind .val{font-size:28px;font-weight:bold;color:var(--n)}
+.ind small{color:var(--mut);line-height:1.4;font-size:12px}
+.qrwrap{display:flex;gap:26px;align-items:center;flex-wrap:wrap}
+.qrbox{background:#fff;border:3px solid var(--n);border-radius:14px;padding:10px;width:240px;flex:none}
+.qrbox svg{width:100%;height:auto;display:block}
+.qrinfo{flex:1 1 300px}
+.qrinfo ol{padding-left:20px;line-height:1.7;margin:0 0 14px}
+.blocked{background:var(--redbg);border:1px solid #e5a39e;border-radius:8px;padding:8px 10px;font-size:13px;color:#6e1d18;margin:8px 0}
+.ticket.blk{border-left:6px solid var(--red)}
+.checkrow{display:flex;gap:8px;align-items:center;margin:10px 0 6px}
+.checkrow input{width:auto}
+.checkrow label{margin:0;font-weight:normal;font-size:14px}
+.gh{font-size:13px;font-weight:bold;color:var(--n);margin:14px 0 2px}
+.sosbtn{background:var(--red);color:#fff;border:0}
+.sosbtn:hover{background:#a31f1f}
+.simtag{background:#fff1c2;color:#7a5a00;border:1px dashed #c9a227}
+.step:nth-child(5){border-left-color:var(--bl)}.step:nth-child(6){border-left-color:var(--o)}.step:nth-child(7){border-left-color:var(--t)}
+.steps7{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+dialog h2{margin-top:0;color:var(--n);font-size:20px}
+dialog ol{padding-left:20px;line-height:1.7}
+.tid{font-size:26px;font-weight:bold;color:var(--n);background:#f3f6f8;border-radius:10px;padding:12px;text-align:center;margin:10px 0}
+@media(max-width:800px){.inds{grid-template-columns:1fr}.qrbox{width:100%;max-width:260px}}
 </style>
 </head>
 <body>
@@ -193,8 +226,8 @@ dialog textarea{min-height:230px;font-family:ui-monospace,Consolas,monospace;fon
 <header>
 <div class="hwrap"><div class="htext">
   <small>METALMECÁNICA ANDINA S.A. · PROTOTIPO ACADÉMICO</small>
-  <h1>Alerta Preventiva 360</h1>
-  <p>Canal de participación para reportar actos y condiciones inseguras, priorizar la atención y hacer visible el seguimiento preventivo.</p>
+  <h1>ALERTA SST 360</h1>
+  <p>Reporte por QR y trazabilidad preventiva: un canal para comunicar condiciones inseguras, incidentes, casi accidentes y sugerencias, y seguir cada reporte hasta su verificación y cierre con evidencia.</p>
   <div class="course">
     <b>Agilísimo para la Seguridad y Salud en el Trabajo</b> · Código 153049322<br>
     Fase 6 · Diseño y prototipado de solución innovadora para optimizar el SG-SST
@@ -231,55 +264,57 @@ dialog textarea{min-height:230px;font-family:ui-monospace,Consolas,monospace;fon
 <div class="stripe"></div>
 
 <main class="wrap">
-  <div class="notice"><b>Demostración académica:</b> los datos se guardan únicamente en este navegador. No se envían a la empresa ni a responsables reales, no generan alertas externas y no sustituyen los canales oficiales. Ante peligro grave o inminente, informa y actúa de inmediato.</div>
+  <div class="notice"><b>Prototipo conceptual de baja fidelidad:</b> los datos se guardan únicamente en este navegador. No se envían a la empresa ni a responsables reales, no generan alertas externas y no sustituyen los canales oficiales. Los reportes de ejemplo son <b>simulados</b>; no son resultados reales ni evidencia de implementación. Ante peligro grave o inminente, informa y actúa de inmediato por los canales directos.</div>
   <div class="notice warn" id="storeWarn" hidden><b>Sin almacenamiento local:</b> este navegador bloquea el guardado. Puedes usar el prototipo, pero los reportes se perderán al cerrar o recargar la página.</div>
 
   <section class="stats" aria-live="polite" aria-label="Resumen de reportes">
     <div class="stat"><small>Reportes en este navegador</small><b id="total">0</b></div>
-    <div class="stat"><small>Recibidos</small><b id="new">0</b></div>
-    <div class="stat"><small>En gestión</small><b id="progress">0</b></div>
-    <div class="stat urg"><small>Atención inmediata</small><b id="urgent">0</b></div>
-    <div class="stat"><small>Cerrados verificados</small><b id="closed">0</b></div>
+    <div class="stat"><small>Por priorizar</small><b id="cPor">0</b></div>
+    <div class="stat"><small>En gestión (pendiente y en ejecución)</small><b id="cGes">0</b></div>
+    <div class="stat"><small>En verificación</small><b id="cVer">0</b></div>
+    <div class="stat"><small>Cerradas con evidencia</small><b id="cCer">0</b></div>
   </section>
+  <div class="alerts" id="chips" aria-live="polite"></div>
 
   <nav class="tabs" role="tablist" aria-label="Secciones">
-    <button class="tab" role="tab" aria-selected="true" data-id="form">＋ Registrar alerta</button>
+    <button class="tab" role="tab" aria-selected="true" data-id="form">＋ Reportar</button>
     <button class="tab" role="tab" aria-selected="false" data-id="board">▤ Seguimiento</button>
-    <button class="tab" role="tab" aria-selected="false" data-id="panel">▥ Panel de indicadores</button>
+    <button class="tab" role="tab" aria-selected="false" data-id="panel">▥ Indicadores</button>
+    <button class="tab" role="tab" aria-selected="false" data-id="qr">▣ Código QR</button>
     <button class="tab" role="tab" aria-selected="false" data-id="flow">↗ Cómo funciona</button>
   </nav>
 
-  <!-- REGISTRAR -->
+  <!-- REPORTAR -->
   <section class="panel active" id="form" role="tabpanel">
     <div class="card">
-      <div class="banner"><svg viewBox="0 0 200 270" width="84" height="113" aria-hidden="true" focusable="false"><use href="#chibiA" width="200" height="270"/></svg><div class="bubble">¿Viste algo que puede causar un accidente? Cuéntalo aquí, sin culpas.</div></div>
-      <h2>Registrar acto o condición insegura</h2>
-      <p class="sub">Describe lo observado de forma clara, sin atribuir culpas. Los campos con * son obligatorios.</p>
+      <div class="banner"><svg viewBox="0 0 200 270" width="84" height="113" aria-hidden="true" focusable="false"><use href="#chibiA" width="200" height="270"/></svg><div class="bubble">¿Viste algo que puede causar un accidente? Repórtalo aquí: no buscamos culpables, buscamos mejoras.</div></div>
+      <h2>Reportar condición insegura, incidente o sugerencia</h2>
+      <p class="sub">Toma menos de dos minutos. Describe lo observado sin atribuir culpas. Los campos con * son obligatorios. La fecha y la hora se registran automáticamente.</p>
       <form id="f">
         <div class="grid">
           <div><label for="area">Área o proceso *</label>
-            <select id="area" required><option value="">Seleccionar</option><option>Corte y preparación</option><option>Soldadura</option><option>Ensamble y montaje</option><option>Mantenimiento</option><option>Logística</option><option>Almacén</option><option>Otra área</option></select></div>
+            <select id="area" required><option value="">Seleccionar</option><option>Mantenimiento</option><option>Corte de materiales</option><option>Soldadura</option><option>Ensamble y montaje</option><option>Logística</option><option>Otra área</option></select></div>
           <div><label for="kind">Tipo de reporte *</label>
-            <select id="kind" required><option value="">Seleccionar</option><option>Condición insegura</option><option>Acto inseguro</option><option>Incidente / casi accidente</option><option>Oportunidad de mejora</option></select></div>
+            <select id="kind" required><option value="">Seleccionar</option><option>Condición insegura</option><option>Incidente</option><option>Casi accidente</option><option>Sugerencia preventiva</option></select></div>
           <div><label for="hazard">Peligro observado *</label>
-            <select id="hazard" required><option value="">Seleccionar</option><option>Mecánico</option><option>Eléctrico</option><option>Químico</option><option>Físico</option><option>Biomecánico</option><option>Locativo / orden y aseo</option><option>Caída de objetos / alturas</option><option>Otro</option></select></div>
-          <div><label for="priority">Prioridad percibida *</label>
-            <select id="priority" required><option value="">Seleccionar</option><option>Alta</option><option>Media</option><option>Baja</option></select>
-            <div class="hint">La clasificación definitiva corresponde a personal competente.</div></div>
-          <div><label for="date">Fecha de observación *</label><input id="date" type="date" required></div>
-          <div><label for="place">Ubicación específica</label><input id="place" placeholder="Ej. zona de pulido, puesto 2"></div>
-          <div class="full"><label for="desc">¿Qué observaste? *</label><textarea id="desc" required placeholder="Describe el hecho, equipo o situación..."></textarea></div>
-          <div class="full check">
-            <input type="checkbox" id="imminent">
-            <label for="imminent"><b>Hay un peligro grave o inminente ahora mismo.</b> Marca esta casilla si alguien puede lastimarse en este momento.</label>
-          </div>
-          <div class="full" id="urgAlert" role="alert"><div class="notice warn" style="margin:0"><b>Actúa primero, registra después.</b> Si es seguro hacerlo, detén la tarea, aleja a las personas de la zona y avisa de inmediato a tu supervisor o al responsable del SG-SST. Este registro no reemplaza el aviso directo. Quedará marcado como <b>atención inmediata</b> y no esperará al siguiente Sprint.</div></div>
-          <div><label for="who">Nombre (opcional)</label><input id="who" placeholder="Puedes dejarlo en blanco" autocomplete="off">
-            <div class="hint">Reportar de forma anónima es válido. El nombre solo se guarda si lo escribes.</div></div>
-          <div><label for="evidence">Referencia de evidencia (opcional)</label><input id="evidence" placeholder="Ej. foto tomada / código de evidencia">
-            <div class="hint">Esta versión no adjunta archivos.</div></div>
+            <select id="hazard" required><option value="">Seleccionar</option><option>Mecánico</option><option>Eléctrico</option><option>Químico</option><option>Físico</option><option>Biomecánico</option><option>Otro</option></select></div>
+          <div><label for="place">Lugar o equipo</label><input id="place" placeholder="Ej. equipo de corte, zona de montaje"></div>
+          <div class="full"><label for="desc">¿Qué observó? *</label><textarea id="desc" required placeholder="Describe el hecho, equipo o situación..."></textarea></div>
+          <div><label for="urg">Urgencia percibida *</label>
+            <select id="urg" required><option value="">Seleccionar</option><option>Requiere atención inmediata</option><option>Alta</option><option>Atención programable</option></select>
+            <div class="hint">La prioridad definitiva la valida personal competente.</div></div>
+          <div><label for="measure">¿Se tomó alguna medida inicial?</label>
+            <select id="measure"><option>No</option><option>Sí</option></select>
+            <input id="measureTxt" hidden placeholder="Indique cuál y a quién informó" aria-label="Medida inicial tomada y a quién se informó" style="margin-top:8px"></div>
+          <div class="full" id="urgAlert" role="alert"><div class="notice warn" style="margin:0"><b>Actúa primero, reporta después.</b> Si es seguro hacerlo, detén la tarea, aleja a las personas de la zona y avisa de inmediato a tu supervisor o al responsable del SG-SST. Este reporte no reemplaza el aviso directo. Usa el botón <b>Necesito apoyo inmediato</b> para ver los canales.</div></div>
+          <div><label for="evidence">Fotografía o archivo (referencia, opcional)</label><input id="evidence" placeholder="Ej. foto tomada / código de evidencia">
+            <div class="hint">Esta versión no adjunta archivos. En una versión real solo se adjuntaría cuando sea seguro y esté autorizado.</div></div>
+          <div><label for="contact">Contacto para recibir respuesta (opcional)</label><input id="contact" placeholder="Puedes dejarlo en blanco" autocomplete="off">
+            <div class="hint">Reportar de forma anónima es válido. El contacto solo se usa para informarte el resultado.</div></div>
+          <div class="full"><label for="helped">Solo para pruebas de usabilidad: ¿completaste este reporte sin ayuda?</label>
+            <select id="helped"><option value="">No aplica</option><option>Sí</option><option>No</option></select></div>
         </div>
-        <div class="actions"><button class="primary" type="submit">Registrar reporte</button><button type="reset">Limpiar formulario</button></div>
+        <div class="actions"><button class="primary" type="submit">ENVIAR REPORTE</button><button class="sosbtn" type="button" id="sos">NECESITO APOYO INMEDIATO</button><button type="reset">Limpiar formulario</button></div>
       </form>
     </div>
   </section>
@@ -287,30 +322,32 @@ dialog textarea{min-height:230px;font-family:ui-monospace,Consolas,monospace;fon
   <!-- SEGUIMIENTO -->
   <section class="panel" id="board" role="tabpanel">
     <div class="card">
-      <div class="banner"><svg viewBox="0 0 200 270" width="84" height="113" aria-hidden="true" focusable="false"><use href="#chibiB" width="200" height="270"/></svg><div class="bubble">Cada alerta tiene responsable, plazo y cierre verificado.</div></div>
-      <h2>Tablero de seguimiento</h2>
-      <p class="sub">Simula la trazabilidad de los reportes generados localmente. El responsable competente valida el riesgo, define la acción y verifica su eficacia. Para cerrar un reporte se exige responsable, acción y criterio de cierre.</p>
+      <div class="banner"><svg viewBox="0 0 200 270" width="84" height="113" aria-hidden="true" focusable="false"><use href="#chibiB" width="200" height="270"/></svg><div class="bubble">Cada ticket tiene responsable, plazo, evidencia y cierre verificado.</div></div>
+      <h2>Seguimiento de reportes</h2>
+      <p class="sub">Cada reporte tiene su número de ticket y avanza por las columnas del Kanban de la Fase 5. Para cerrarlo se exige responsable, acción, criterio de aceptación y evidencia de verificación en campo.</p>
+      <div class="colstrip" id="colstrip" role="group" aria-label="Filtrar por columna del Kanban"></div>
       <div class="filters">
-        <div><label for="fStatus">Estado</label><select id="fStatus"></select></div>
         <div><label for="fArea">Área</label><select id="fArea"></select></div>
-        <div><label for="fPrio">Prioridad</label><select id="fPrio"><option value="">Todas</option><option>Alta</option><option>Media</option><option>Baja</option></select></div>
+        <div><label for="fUrg">Urgencia percibida</label><select id="fUrg"><option value="">Todas</option><option>Requiere atención inmediata</option><option>Alta</option><option>Atención programable</option></select></div>
+        <div><label for="fFlag">Alertas</label><select id="fFlag"><option value="">Todas</option><option value="imm">Solo atención inmediata</option><option value="blk">Solo bloqueadas</option></select></div>
       </div>
       <div id="tickets"></div>
       <div class="actions">
-        <button id="demo">Cargar reportes de ejemplo</button>
+        <button id="demo">Cargar reportes de ejemplo (simulados)</button>
         <button id="csv">Exportar reportes CSV</button>
         <button id="clear" class="danger">Borrar datos de demostración</button>
       </div>
     </div>
   </section>
 
-  <!-- PANEL -->
+  <!-- INDICADORES -->
   <section class="panel" id="panel" role="tabpanel">
     <div class="card">
       <div class="banner"><svg viewBox="0 0 200 270" width="84" height="113" aria-hidden="true" focusable="false"><use href="#chibiA" width="200" height="270"/></svg><div class="bubble">Lo que se mide se puede mejorar.</div></div>
-      <h2>Panel de indicadores</h2>
-      <p class="sub">Indicadores calculados con los reportes de este navegador. Sirven para sustentar el impacto esperado en la gestión preventiva.</p>
-      <div class="kpis" id="kpis"></div>
+      <h2>Indicadores de seguimiento</h2>
+      <p class="sub">Seis indicadores propuestos para medir si el canal funciona. Se calculan con los reportes de este navegador.</p>
+      <div class="notice" id="simNote" hidden><b>Datos simulados:</b> los valores incluyen reportes de ejemplo y sirven solo para mostrar cómo se calculan los indicadores. No son resultados de ALERTA SST 360.</div>
+      <div class="inds" id="inds"></div>
       <div class="cols2">
         <div><h3 class="sec">Reportes por área</h3><div id="byArea"></div></div>
         <div><h3 class="sec">Reportes por tipo de peligro</h3><div id="byHazard"></div></div>
@@ -318,32 +355,52 @@ dialog textarea{min-height:230px;font-family:ui-monospace,Consolas,monospace;fon
     </div>
   </section>
 
+  <!-- QR -->
+  <section class="panel" id="qr" role="tabpanel">
+    <div class="card">
+      <div class="banner"><svg viewBox="0 0 200 270" width="84" height="113" aria-hidden="true" focusable="false"><use href="#chibiB" width="200" height="270"/></svg><div class="bubble">Escanea, reporta y recibe tu número de ticket.</div></div>
+      <h2>Acceso por código QR</h2>
+      <p class="sub">El código QR es la puerta de entrada: está en cada área de trabajo y abre el formulario sin instalar nada ni crear cuenta.</p>
+      <div class="qrwrap">
+        <div class="qrbox" role="img" aria-label="Código QR que abre el formulario de reporte de este prototipo"><svg viewBox="0 0 37 37" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><rect width="37" height="37" fill="#fff"/><path d="M2 2h7v1h-7zM11 2h1v1h-1zM16 2h1v1h-1zM18 2h5v1h-5zM25 2h2v1h-2zM28 2h7v1h-7zM2 3h1v1h-1zM8 3h1v1h-1zM10 3h2v1h-2zM13 3h2v1h-2zM16 3h2v1h-2zM19 3h1v1h-1zM22 3h1v1h-1zM24 3h1v1h-1zM26 3h1v1h-1zM28 3h1v1h-1zM34 3h1v1h-1zM2 4h1v1h-1zM4 4h3v1h-3zM8 4h1v1h-1zM11 4h3v1h-3zM20 4h1v1h-1zM22 4h2v1h-2zM25 4h2v1h-2zM28 4h1v1h-1zM30 4h3v1h-3zM34 4h1v1h-1zM2 5h1v1h-1zM4 5h3v1h-3zM8 5h1v1h-1zM10 5h2v1h-2zM13 5h1v1h-1zM15 5h5v1h-5zM24 5h1v1h-1zM26 5h1v1h-1zM28 5h1v1h-1zM30 5h3v1h-3zM34 5h1v1h-1zM2 6h1v1h-1zM4 6h3v1h-3zM8 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM18 6h1v1h-1zM21 6h2v1h-2zM25 6h1v1h-1zM28 6h1v1h-1zM30 6h3v1h-3zM34 6h1v1h-1zM2 7h1v1h-1zM8 7h1v1h-1zM10 7h1v1h-1zM12 7h1v1h-1zM17 7h2v1h-2zM23 7h1v1h-1zM28 7h1v1h-1zM34 7h1v1h-1zM2 8h7v1h-7zM10 8h1v1h-1zM12 8h1v1h-1zM14 8h1v1h-1zM16 8h1v1h-1zM18 8h1v1h-1zM20 8h1v1h-1zM22 8h1v1h-1zM24 8h1v1h-1zM26 8h1v1h-1zM28 8h7v1h-7zM14 9h1v1h-1zM16 9h1v1h-1zM18 9h1v1h-1zM20 9h5v1h-5zM2 10h5v1h-5zM8 10h5v1h-5zM14 10h3v1h-3zM19 10h1v1h-1zM22 10h1v1h-1zM24 10h1v1h-1zM27 10h1v1h-1zM29 10h1v1h-1zM31 10h1v1h-1zM33 10h1v1h-1zM6 11h1v1h-1zM10 11h2v1h-2zM16 11h1v1h-1zM18 11h5v1h-5zM25 11h1v1h-1zM27 11h3v1h-3zM32 11h3v1h-3zM3 12h3v1h-3zM8 12h1v1h-1zM11 12h1v1h-1zM13 12h3v1h-3zM17 12h1v1h-1zM20 12h1v1h-1zM22 12h1v1h-1zM24 12h1v1h-1zM26 12h2v1h-2zM31 12h1v1h-1zM33 12h1v1h-1zM2 13h1v1h-1zM4 13h4v1h-4zM10 13h4v1h-4zM17 13h1v1h-1zM22 13h3v1h-3zM26 13h2v1h-2zM32 13h1v1h-1zM2 14h1v1h-1zM4 14h2v1h-2zM7 14h2v1h-2zM11 14h1v1h-1zM13 14h1v1h-1zM17 14h3v1h-3zM25 14h2v1h-2zM30 14h2v1h-2zM2 15h1v1h-1zM5 15h1v1h-1zM7 15h1v1h-1zM10 15h1v1h-1zM12 15h1v1h-1zM14 15h2v1h-2zM18 15h1v1h-1zM21 15h2v1h-2zM25 15h1v1h-1zM28 15h2v1h-2zM33 15h2v1h-2zM4 16h1v1h-1zM6 16h3v1h-3zM12 16h1v1h-1zM15 16h5v1h-5zM24 16h1v1h-1zM26 16h3v1h-3zM30 16h1v1h-1zM33 16h1v1h-1zM3 17h3v1h-3zM10 17h3v1h-3zM14 17h2v1h-2zM17 17h2v1h-2zM20 17h2v1h-2zM23 17h2v1h-2zM27 17h1v1h-1zM30 17h1v1h-1zM32 17h1v1h-1zM2 18h1v1h-1zM6 18h1v1h-1zM8 18h1v1h-1zM10 18h1v1h-1zM14 18h1v1h-1zM16 18h2v1h-2zM19 18h1v1h-1zM22 18h1v1h-1zM24 18h1v1h-1zM27 18h1v1h-1zM29 18h2v1h-2zM33 18h1v1h-1zM4 19h3v1h-3zM9 19h1v1h-1zM11 19h2v1h-2zM18 19h1v1h-1zM20 19h4v1h-4zM25 19h1v1h-1zM28 19h1v1h-1zM31 19h1v1h-1zM33 19h2v1h-2zM7 20h3v1h-3zM11 20h4v1h-4zM17 20h1v1h-1zM20 20h1v1h-1zM23 20h1v1h-1zM27 20h2v1h-2zM30 20h2v1h-2zM33 20h1v1h-1zM4 21h1v1h-1zM6 21h1v1h-1zM10 21h4v1h-4zM16 21h1v1h-1zM23 21h2v1h-2zM26 21h3v1h-3zM32 21h1v1h-1zM2 22h4v1h-4zM7 22h2v1h-2zM11 22h3v1h-3zM17 22h4v1h-4zM22 22h1v1h-1zM24 22h4v1h-4zM29 22h2v1h-2zM33 22h1v1h-1zM2 23h1v1h-1zM5 23h1v1h-1zM7 23h1v1h-1zM9 23h3v1h-3zM14 23h3v1h-3zM18 23h5v1h-5zM25 23h1v1h-1zM27 23h2v1h-2zM31 23h1v1h-1zM33 23h2v1h-2zM2 24h1v1h-1zM4 24h5v1h-5zM11 24h2v1h-2zM15 24h4v1h-4zM22 24h3v1h-3zM31 24h1v1h-1zM33 24h1v1h-1zM2 25h1v1h-1zM4 25h1v1h-1zM6 25h2v1h-2zM10 25h2v1h-2zM14 25h2v1h-2zM22 25h2v1h-2zM25 25h1v1h-1zM27 25h3v1h-3zM31 25h2v1h-2zM2 26h4v1h-4zM7 26h5v1h-5zM14 26h1v1h-1zM16 26h2v1h-2zM19 26h3v1h-3zM24 26h1v1h-1zM26 26h5v1h-5zM34 26h1v1h-1zM10 27h1v1h-1zM21 27h1v1h-1zM23 27h1v1h-1zM26 27h1v1h-1zM30 27h2v1h-2zM34 27h1v1h-1zM2 28h7v1h-7zM10 28h1v1h-1zM12 28h3v1h-3zM17 28h4v1h-4zM22 28h5v1h-5zM28 28h1v1h-1zM30 28h1v1h-1zM33 28h1v1h-1zM2 29h1v1h-1zM8 29h1v1h-1zM11 29h1v1h-1zM13 29h1v1h-1zM16 29h1v1h-1zM18 29h1v1h-1zM23 29h4v1h-4zM30 29h3v1h-3zM34 29h1v1h-1zM2 30h1v1h-1zM4 30h3v1h-3zM8 30h1v1h-1zM10 30h1v1h-1zM13 30h1v1h-1zM19 30h2v1h-2zM24 30h1v1h-1zM26 30h5v1h-5zM33 30h2v1h-2zM2 31h1v1h-1zM4 31h3v1h-3zM8 31h1v1h-1zM10 31h1v1h-1zM14 31h3v1h-3zM21 31h4v1h-4zM27 31h1v1h-1zM29 31h2v1h-2zM33 31h2v1h-2zM2 32h1v1h-1zM4 32h3v1h-3zM8 32h1v1h-1zM10 32h1v1h-1zM15 32h3v1h-3zM19 32h1v1h-1zM25 32h1v1h-1zM27 32h2v1h-2zM31 32h2v1h-2zM2 33h1v1h-1zM8 33h1v1h-1zM10 33h1v1h-1zM14 33h2v1h-2zM17 33h1v1h-1zM20 33h1v1h-1zM22 33h2v1h-2zM31 33h2v1h-2zM2 34h7v1h-7zM10 34h1v1h-1zM12 34h1v1h-1zM14 34h1v1h-1zM16 34h5v1h-5zM22 34h1v1h-1zM24 34h1v1h-1zM26 34h6v1h-6zM33 34h1v1h-1z" fill="#1f2f3c"/></svg></div>
+        <div class="qrinfo">
+          <h3 class="sec" style="margin-top:0">Reporta desde tu celular en tres pasos</h3>
+          <ol><li>Escanea el código QR ubicado en tu área: mantenimiento, corte, soldadura, ensamble y montaje o logística.</li><li>Completa el formulario corto: menos de dos minutos.</li><li>Recibe un número de ticket para consultar el avance.</li></ol>
+          <div class="notice"><b>Sin celular o sin acceso:</b> el supervisor o personal autorizado puede registrar el reporte en el mismo sistema, para que nadie quede fuera del canal.</div>
+          <p class="sub">En este prototipo, el código abre la versión de demostración publicada. En una implementación real, cada código apuntaría al formulario de la organización y requeriría la aprobación del responsable del SG-SST.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- FLUJO -->
   <section class="panel" id="flow" role="tabpanel">
     <div class="card">
-      <div class="banner"><svg viewBox="0 0 200 270" width="84" height="113" aria-hidden="true" focusable="false"><use href="#chibiB" width="200" height="270"/></svg><div class="bubble">Del reporte a la acción: nada queda sin respuesta.</div></div>
+      <div class="banner"><svg viewBox="0 0 200 270" width="84" height="113" aria-hidden="true" focusable="false"><use href="#chibiA" width="200" height="270"/></svg><div class="bubble">Del reporte a la acción: nada queda sin respuesta.</div></div>
       <h2>Flujo de atención propuesto</h2>
-      <p class="sub">La innovación conecta la observación del trabajador con el seguimiento preventivo y la retroalimentación.</p>
-      <div class="steps">
-        <div class="step"><b>1. Detectar</b><span>El trabajador identifica un acto, condición, incidente u oportunidad de mejora.</span></div>
-        <div class="step"><b>2. Reportar</b><span>Registra área, peligro, descripción y prioridad percibida. Si el peligro es grave o inminente, el reporte se marca de inmediato.</span></div>
-        <div class="step"><b>3. Priorizar</b><span>El responsable competente valida el riesgo y define acción, responsable y fecha límite.</span></div>
-        <div class="step"><b>4. Verificar</b><span>Se documenta la acción, la evidencia, la eficacia y la retroalimentación. No se cierra sin criterio de cierre.</span></div>
+      <p class="sub">La innovación conecta la observación del trabajador con el seguimiento preventivo y la retroalimentación, en siete pasos.</p>
+      <div class="steps steps7">
+        <div class="step"><b>1. Reporte por QR</b><span>El trabajador escanea el código y registra una condición insegura, incidente, casi accidente o sugerencia.</span></div>
+        <div class="step"><b>2. Confirmación</b><span>El sistema entrega un número de ticket con fecha y hora de registro.</span></div>
+        <div class="step"><b>3. Clasificación</b><span>Personal competente valida la prioridad y asigna responsable. Columna: <b>Por priorizar</b>.</span></div>
+        <div class="step"><b>4. Decisión</b><span>Se define la acción, el control temporal, la fecha de compromiso y el criterio de aceptación. Columna: <b>Pendiente</b>.</span></div>
+        <div class="step"><b>5. Ejecución</b><span>Se ejecuta la acción. Si algo la impide, se activa la alerta <b>Bloqueada</b> con causa, responsable y fecha de revisión. Columna: <b>En ejecución</b>.</span></div>
+        <div class="step"><b>6. Verificación</b><span>Se comprueba en campo que el control funciona y se guarda la evidencia. Columna: <b>En verificación</b>.</span></div>
+        <div class="step"><b>7. Cierre y retroalimentación</b><span>Solo con evidencia se cierra el ticket y se comunica el resultado a quien reportó. Columna: <b>Cerrada</b>.</span></div>
       </div>
-      <h3 class="sec">Conexión con el Centro de Control Preventivo</h3>
-      <p class="sub">Los reportes validados se convierten en tarjetas del tablero Kanban de la Fase 5 con el botón «Copiar tarjeta Kanban», que incluye responsable, plazo y criterio de aceptación, y sugiere la columna según el estado. Los peligros graves o inminentes requieren control inmediato y nunca esperan al siguiente Sprint.</p>
-      <h3 class="sec">Indicadores propuestos</h3>
-      <p class="sub">Tiempo promedio de primera respuesta, porcentaje de reportes cerrados con verificación, reportes de atención inmediata pendientes y distribución de reportes por área y peligro.</p>
+      <h3 class="sec">Conexión con el Kanban de la Fase 5</h3>
+      <p class="sub">Cada ticket se convierte en una tarjeta con el botón «Copiar tarjeta Kanban»: incluye responsable, fecha de compromiso, criterio de aceptación y la columna actual (Por priorizar, Pendiente, En ejecución, En verificación o Cerrada). Los peligros graves o inminentes requieren control inmediato por los canales directos y nunca esperan al siguiente Sprint.</p>
       <h3 class="sec">Código de colores</h3>
-      <div class="legend"><span class="lg lb">Azul: acción obligatoria o reportes recibidos</span><span class="lg ly">Amarillo: advertencia o en gestión</span><span class="lg lr">Rojo: peligro o atención inmediata</span><span class="lg lgr">Verde: condición segura o cerrado con verificación</span></div>
+      <div class="legend"><span class="lg lb">Azul: acción obligatoria o por priorizar</span><span class="lg ly">Amarillo: advertencia o en gestión</span><span class="lg lr">Rojo: peligro, atención inmediata o bloqueo</span><span class="lg lgr">Verde: condición segura o cerrado con evidencia</span></div>
       <div class="notice"><b>Actores:</b> trabajadores, supervisores, responsable del SG-SST y equipo de apoyo. <b>Procesos fortalecidos:</b> identificación de peligros, reporte e investigación, intervención de riesgos, seguimiento y mejora continua.</div>
+      <div class="notice"><b>Alcance y limitación:</b> es un diseño conceptual de baja fidelidad. Un piloto real requeriría aprobación de la organización, definición de los canales de emergencia y de los plazos internos, y protección de los datos personales.</div>
     </div>
   </section>
 
   <footer class="foot">
     <p class="ftitle">Agilísimo para la Seguridad y Salud en el Trabajo · Código 153049322</p>
     <p>Fase 6 · Diseño y prototipado de solución innovadora para optimizar el SG-SST</p>
-    <p>Alerta Preventiva 360 · Grupo 3</p>
+    <p>ALERTA SST 360 · Grupo 3</p>
     <p class="fteam"><b>Estudiantes participantes</b></p>
     <ul class="team">
       <li>Nidia Yanet González Roa</li>
@@ -356,50 +413,77 @@ dialog textarea{min-height:230px;font-family:ui-monospace,Consolas,monospace;fon
 </main>
 
 <dialog id="dlg">
-  <h2 style="margin-top:0;color:var(--n)">Tarjeta Kanban</h2>
+  <h2>Tarjeta Kanban</h2>
   <p class="sub">Copia este texto y pégalo como tarjeta en tu tablero de la Fase 5.</p>
   <textarea id="dlgText" readonly aria-label="Texto de la tarjeta Kanban"></textarea>
-  <div class="actions"><button class="primary" id="dlgCopy">Copiar texto</button><button id="dlgClose">Cerrar</button></div>
+  <div class="actions"><button class="primary" id="dlgCopy">Copiar texto</button><button data-close>Cerrar</button></div>
+</dialog>
+<dialog id="dlgOk">
+  <h2>Reporte recibido</h2>
+  <p>Gracias por reportar. Guarda tu número de ticket para consultar el avance:</p>
+  <div class="tid" id="okId"></div>
+  <p class="sub" id="okMsg"></p>
+  <div class="actions"><button class="primary" data-close>Ver seguimiento</button></div>
+</dialog>
+<dialog id="dlgHelp">
+  <h2>Necesito apoyo inmediato</h2>
+  <ol>
+    <li>Detén la tarea si es seguro hacerlo.</li>
+    <li>Aleja a las personas de la zona de peligro.</li>
+    <li>Avisa ya, de forma directa: a tu <b>supervisor de área</b>, al <b>responsable del SG-SST</b> y a la <b>brigada o línea de emergencias</b> de la planta.</li>
+  </ol>
+  <div class="notice"><b>En una implementación real</b> aquí aparecerían los nombres y teléfonos definidos por la organización. Este botón del prototipo no envía el reporte ni avisa a nadie. Después de controlar la situación, registra el reporte.</div>
+  <div class="actions"><button class="primary" data-close>Entendido</button></div>
 </dialog>
 <div id="toast" role="status" aria-live="polite"></div>
 
 <script>
 (function(){
-const K='ap360_demo_v2';
-const URG='Requiere atención inmediata';
-const STATES=['Recibido','En revisión','Acción en curso','En verificación','Cerrado con verificación',URG];
-const IN_PROGRESS=['En revisión','Acción en curso','En verificación'];
-/* Columna sugerida del Kanban. Ajusta estos nombres a los de tu tablero de la Fase 5. */
-const KANBAN={'Recibido':'Backlog','En revisión':'Backlog priorizado','Acción en curso':'En ejecución','En verificación':'En verificación','Cerrado con verificación':'Hecho',[URG]:'Control inmediato (fuera del Sprint)'};
+const K='a360_demo_v3';
+const COLS=['Por priorizar','Pendiente','En ejecución','En verificación','Cerrada'];
+const IMM='Requiere atención inmediata';
+const PLAZO_H={'Alta':24,'Atención programable':72}; /* plazos de referencia del prototipo; los define la organización */
 const $=x=>document.getElementById(x);
-let data=[],storageOK=true,openSet=new Set();
+let data=[],storageOK=true,openSet=new Set(),colFilter='',startT=null;
 
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function today(){const d=new Date();d.setMinutes(d.getMinutes()-d.getTimezoneOffset());return d.toISOString().slice(0,10)}
 function fmt(t){try{return new Date(t).toLocaleString('es-CO',{dateStyle:'short',timeStyle:'short'})}catch(e){return t}}
-function pc(p){return p==='Alta'?'high':p==='Media'?'med':'low'}
-function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('show'),3800)}
+function dayISO(offset){const d=new Date(Date.now()+offset*864e5);d.setMinutes(d.getMinutes()-d.getTimezoneOffset());return d.toISOString().slice(0,10)}
+function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('show'),4200)}
+function urgClass(u){return u===IMM||u==='Alta'?'high':'low'}
+function pct(a,b){return b?Math.round(a/b*100):null}
 
 function load(){try{data=JSON.parse(localStorage.getItem(K)||'[]');if(!Array.isArray(data))data=[]}catch(e){data=[]}
   try{localStorage.setItem(K+'_t','1');localStorage.removeItem(K+'_t')}catch(e){storageOK=false}
   $('storeWarn').hidden=storageOK}
 function persist(){try{localStorage.setItem(K,JSON.stringify(data))}catch(e){storageOK=false;$('storeWarn').hidden=false}render()}
 
-/* ---------- Registro ---------- */
-function syncUrgent(){const on=$('imminent').checked||$('priority').value==='Alta';$('urgAlert').classList.toggle('show',on)}
-$('imminent').onchange=syncUrgent;$('priority').onchange=syncUrgent;
-function resetDate(){$('date').value=today();$('date').max=today();syncUrgent()}
-$('f').addEventListener('reset',()=>setTimeout(resetDate,0));
+/* ---------- Formulario ---------- */
+function syncForm(){
+  $('urgAlert').classList.toggle('show',$('urg').value===IMM);
+  $('measureTxt').hidden=$('measure').value!=='Sí';
+}
+$('urg').onchange=syncForm;$('measure').onchange=syncForm;
+$('f').addEventListener('input',()=>{if(!startT)startT=Date.now()});
+$('f').addEventListener('change',()=>{if(!startT)startT=Date.now()});
+$('f').addEventListener('reset',()=>setTimeout(()=>{startT=null;syncForm()},0));
+$('sos').onclick=()=>{if($('dlgHelp').showModal)$('dlgHelp').showModal();else toast('Detén la tarea si es seguro, aleja a las personas y avisa de inmediato a tu supervisor o al responsable del SG-SST.')};
+
+function blankTicket(o){return Object.assign({place:'',desc:'',measure:'No',measureTxt:'',evidence:'',contact:'',helped:'',secs:null,immediate:false,status:'Por priorizar',prioVal:'',manager:{resp:'',due:'',action:'',criteria:'',temp:''},blocked:{on:false,cause:'',owner:'',review:''},verif:{done:false,evidence:'',by:''},fb:{sent:false},log:[]},o)}
 
 $('f').onsubmit=e=>{
   e.preventDefault();
-  const urgent=$('imminent').checked||$('priority').value==='Alta';
-  const now=new Date().toISOString();
-  const r={id:'AP360-'+Date.now().toString().slice(-6),created:now,area:$('area').value,kind:$('kind').value,hazard:$('hazard').value,priority:$('priority').value,date:$('date').value,place:$('place').value.trim(),desc:$('desc').value.trim(),who:$('who').value.trim(),evidence:$('evidence').value.trim(),urgent,status:urgent?URG:'Recibido',manager:{resp:'',action:'',due:'',criteria:''},log:[{t:now,k:'crea',txt:'Reporte registrado'+(urgent?' y marcado como atención inmediata':'')}]};
-  data.push(r);persist();$('f').reset();
-  toast(urgent?'Reporte registrado como atención inmediata. Avisa de forma directa a tu supervisor.':'Reporte registrado.');
-  go('board');
+  const urg=$('urg').value,immediate=urg===IMM,now=new Date().toISOString();
+  const secs=startT?Math.round((Date.now()-startT)/1000):null;
+  const r=blankTicket({id:'A360-'+Date.now().toString().slice(-6),created:now,area:$('area').value,kind:$('kind').value,hazard:$('hazard').value,place:$('place').value.trim(),desc:$('desc').value.trim(),urg,immediate,measure:$('measure').value,measureTxt:$('measureTxt').value.trim(),evidence:$('evidence').value.trim(),contact:$('contact').value.trim(),helped:$('helped').value,secs});
+  r.log=[{t:now,k:'crea',txt:'Reporte registrado'+(immediate?' con urgencia: requiere atención inmediata':'')}];
+  data.push(r);persist();$('f').reset();startT=null;
+  $('okId').textContent=r.id;
+  $('okMsg').textContent=(secs!==null?'Tiempo de diligenciamiento: '+secs+' s. ':'')+(immediate?'Como el peligro es grave o inminente, avisa también de forma directa a tu supervisor o al responsable del SG-SST.':'Personal competente revisará y clasificará tu reporte.');
+  if($('dlgOk').showModal)$('dlgOk').showModal();else{toast('Ticket '+r.id+' registrado.');go('board')}
 };
+$('dlgOk').addEventListener('close',()=>go('board'));
+document.querySelectorAll('dialog [data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
 
 /* ---------- Navegación ---------- */
 function go(id){
@@ -409,149 +493,231 @@ function go(id){
 }
 document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>go(b.dataset.id));
 
-/* ---------- Filtros ---------- */
+/* ---------- Render ---------- */
 function initFilters(){
-  $('fStatus').innerHTML='<option value="">Todos</option>'+STATES.map(s=>`<option>${esc(s)}</option>`).join('');
   const areas=[...$('area').options].map(o=>o.value).filter(Boolean);
   $('fArea').innerHTML='<option value="">Todas</option>'+areas.map(a=>`<option>${esc(a)}</option>`).join('');
-  ['fStatus','fArea','fPrio'].forEach(i=>$(i).onchange=renderBoard);
+  ['fArea','fUrg','fFlag'].forEach(i=>$(i).onchange=renderBoard);
+  $('colstrip').addEventListener('click',e=>{const b=e.target.closest('button[data-col]');if(!b)return;colFilter=b.dataset.col;renderBoard()});
 }
-
-/* ---------- Render ---------- */
 function render(){
+  const n=s=>data.filter(x=>x.status===s).length;
   $('total').textContent=data.length;
-  $('new').textContent=data.filter(x=>x.status==='Recibido').length;
-  $('progress').textContent=data.filter(x=>IN_PROGRESS.includes(x.status)).length;
-  $('urgent').textContent=data.filter(x=>x.status===URG).length;
-  $('closed').textContent=data.filter(x=>x.status==='Cerrado con verificación').length;
+  $('cPor').textContent=n('Por priorizar');
+  $('cGes').textContent=n('Pendiente')+n('En ejecución');
+  $('cVer').textContent=n('En verificación');
+  $('cCer').textContent=n('Cerrada');
+  const im=data.filter(x=>x.immediate&&x.status!=='Cerrada').length,bl=data.filter(x=>x.blocked&&x.blocked.on).length;
+  $('chips').innerHTML=`<span class="chip ${im?'r':'n'}">Atención inmediata abiertas: ${im}</span><span class="chip ${bl?'r':'n'}">Bloqueadas: ${bl}</span>`;
   renderBoard();renderPanel();
 }
 
 function ticketHTML(x){
-  const m=x.manager||{};const open=openSet.has(x.id)?' open':'';
-  return `<article class="ticket${x.status===URG?' urgent':''}" data-id="${esc(x.id)}">
-  <div class="thead"><h3>${esc(x.id)} · ${esc(x.area)}: ${esc(x.kind)} ${x.demo?'<span class="tag">Ejemplo</span>':''}</h3>
-  <span class="tag ${pc(x.priority)}">Prioridad ${esc(x.priority)}</span></div>
+  const id=esc(x.id),m=x.manager,bk=x.blocked,v=x.verif;
+  const I=(f,l,val,type,ph)=>`<div><label for="${f}-${id}">${l}</label><input id="${f}-${id}" data-f="${f}" type="${type||'text'}" value="${esc(val)}" placeholder="${esc(ph||'')}"></div>`;
+  const T=(f,l,val,ph)=>`<div><label for="${f}-${id}">${l}</label><textarea id="${f}-${id}" data-f="${f}" style="min-height:64px" placeholder="${esc(ph||'')}">${esc(val)}</textarea></div>`;
+  const C=(f,l,on)=>`<div class="checkrow"><input type="checkbox" id="${f}-${id}" data-f="${f}"${on?' checked':''}><label for="${f}-${id}">${l}</label></div>`;
+  const open=openSet.has(x.id)?' open':'';
+  return `<article class="ticket${x.immediate&&x.status!=='Cerrada'?' urgent':''}${bk.on?' blk':''}" data-id="${id}">
+  <div class="thead"><h3>${id} · ${esc(x.area)}: ${esc(x.kind)}</h3>
+  <span style="display:flex;gap:6px;flex-wrap:wrap">${x.demo?'<span class="tag simtag">Simulado</span>':''}${x.immediate?'<span class="tag high">Atención inmediata</span>':''}${bk.on?'<span class="tag high">Bloqueada</span>':''}<span class="tag ${urgClass(x.urg)}">Urgencia: ${esc(x.urg)}</span></span></div>
   <p><b>Observación:</b> ${esc(x.desc)}<br>
-  <b>Peligro:</b> ${esc(x.hazard)} · <b>Fecha:</b> ${esc(x.date)} · <b>Ubicación:</b> ${esc(x.place||'No indicada')}<br>
-  <b>Reportado por:</b> ${esc(x.who||'Anónimo')} · <b>Evidencia:</b> ${esc(x.evidence||'No indicada')}</p>
+  <b>Peligro:</b> ${esc(x.hazard)} · <b>Lugar o equipo:</b> ${esc(x.place||'No indicado')} · <b>Registrado:</b> ${esc(fmt(x.created))}<br>
+  <b>Medida inicial:</b> ${x.measure==='Sí'?esc(x.measureTxt||'Sí, sin detalle'):'Ninguna'} · <b>Evidencia:</b> ${esc(x.evidence||'No indicada')} · <b>Contacto:</b> ${esc(x.contact||'Anónimo')}${x.secs!==null?' · <b>Tiempo de diligenciamiento:</b> '+esc(x.secs)+' s':''}</p>
+  ${bk.on?`<div class="blocked"><b>Bloqueada:</b> ${esc(bk.cause)} · <b>Lo gestiona:</b> ${esc(bk.owner)} · <b>Revisión:</b> ${esc(bk.review)}</div>`:''}
   <div class="gestion">
     <div class="grid">
-      <div><label for="st-${esc(x.id)}">Estado de seguimiento</label>
-        <select id="st-${esc(x.id)}" data-act="status">${STATES.map(s=>`<option${s===x.status?' selected':''}>${esc(s)}</option>`).join('')}</select>
-        <div class="hint">Columna Kanban sugerida: ${esc(KANBAN[x.status]||'Backlog')}</div></div>
-      <div><label for="rs-${esc(x.id)}">Responsable de la acción</label><input id="rs-${esc(x.id)}" data-f="resp" value="${esc(m.resp)}" placeholder="Ej. Supervisor de soldadura"></div>
-      <div><label for="du-${esc(x.id)}">Fecha límite</label><input id="du-${esc(x.id)}" data-f="due" type="date" value="${esc(m.due)}"></div>
+      <div><label for="st-${id}">Columna del Kanban (estado)</label>
+        <select id="st-${id}" data-act="status">${COLS.map(s=>`<option${s===x.status?' selected':''}>${esc(s)}</option>`).join('')}</select>
+        <div class="hint">Corresponde a la columna «${esc(x.status)}» del Kanban de la Fase 5${bk.on?', con alerta Bloqueada':''}.</div></div>
+      <div><label for="prioVal-${id}">Prioridad validada (SG-SST)</label>
+        <select id="prioVal-${id}" data-f="prioVal">${['','Inmediata','Alta','Programable'].map(o=>`<option value="${o}"${o===x.prioVal?' selected':''}>${o||'Sin validar'}</option>`).join('')}</select></div>
+      ${I('resp','Responsable de la acción',m.resp,'text','Ej. Responsable de mantenimiento')}
+      ${I('due','Fecha de compromiso',m.due,'date')}
     </div>
     <div class="grid" style="margin-top:10px">
-      <div><label for="ac-${esc(x.id)}">Acción preventiva o correctiva</label><textarea id="ac-${esc(x.id)}" data-f="action" style="min-height:64px" placeholder="Qué se hará para controlar el riesgo">${esc(m.action)}</textarea></div>
-      <div><label for="cr-${esc(x.id)}">Criterio de cierre (cómo se verifica)</label><textarea id="cr-${esc(x.id)}" data-f="criteria" style="min-height:64px" placeholder="Ej. Guarda instalada y verificada en inspección">${esc(m.criteria)}</textarea></div>
+      ${T('action','Acción preventiva o correctiva',m.action,'Qué se hará para controlar el riesgo')}
+      ${T('criteria','Criterio de aceptación',m.criteria,'Cómo se sabrá que quedó bien')}
+      ${I('temp','Control temporal o medida inmediata',m.temp,'text','Ej. acordonar la zona')}
     </div>
+    <div class="gh">Alerta de bloqueo</div>
+    ${C('bOn','La acción está bloqueada',bk.on)}
+    <div class="grid" style="grid-template-columns:1fr 1fr 1fr">
+      ${I('bCause','Causa del bloqueo',bk.cause)}
+      ${I('bOwner','Quién debe gestionarlo',bk.owner)}
+      ${I('bReview','Fecha de revisión',bk.review,'date')}
+    </div>
+    <div class="gh">Verificación en campo y retroalimentación</div>
+    ${C('vDone','Se verificó en campo que el control funciona',v.done)}
+    <div class="grid">
+      ${I('vEvid','Evidencia de verificación',v.evidence,'text','Ej. lista de inspección N.º, registro fotográfico')}
+      ${I('vBy','Verificado por',v.by)}
+    </div>
+    ${C('fSent','Resultado comunicado a quien reportó',x.fb.sent)}
+    ${x.contact?'':'<div class="hint">Sin contacto autorizado: este reporte no cuenta en el indicador de retroalimentación.</div>'}
     <div class="actions" style="margin-top:10px"><button class="primary" data-act="save">Guardar gestión</button><button data-act="kanban">Copiar tarjeta Kanban</button></div>
   </div>
-  <details data-id="${esc(x.id)}"${open}><summary>Bitácora de trazabilidad (${(x.log||[]).length})</summary>
-    <ul class="log">${(x.log||[]).slice().reverse().map(l=>`<li><time>${esc(fmt(l.t))}</time>${esc(l.txt)}</li>`).join('')}</ul></details>
+  <details data-id="${id}"${open}><summary>Bitácora de trazabilidad (${x.log.length})</summary>
+    <ul class="log">${x.log.slice().reverse().map(l=>`<li><time>${esc(fmt(l.t))}</time>${esc(l.txt)}</li>`).join('')}</ul></details>
   </article>`;
 }
 
 function renderBoard(){
-  const fs=$('fStatus').value,fa=$('fArea').value,fp=$('fPrio').value;
-  const rank=x=>(x.status===URG?0:1)*10+({Alta:0,Media:1,Baja:2}[x.priority]||3);
-  const list=data.filter(x=>(!fs||x.status===fs)&&(!fa||x.area===fa)&&(!fp||x.priority===fp))
+  const cnt=s=>data.filter(x=>x.status===s).length;
+  $('colstrip').innerHTML=`<button data-col="" aria-pressed="${colFilter===''}">Todas (${data.length})</button>`+COLS.map(c=>`<button data-col="${esc(c)}" aria-pressed="${colFilter===c}">${esc(c)} (${cnt(c)})</button>`).join('');
+  const fa=$('fArea').value,fu=$('fUrg').value,ff=$('fFlag').value;
+  const rank=x=>(x.immediate&&x.status!=='Cerrada'?0:x.blocked.on?10:20)+({[IMM]:0,'Alta':1,'Atención programable':2}[x.urg]||3);
+  const list=data.filter(x=>(!colFilter||x.status===colFilter)&&(!fa||x.area===fa)&&(!fu||x.urg===fu)&&(ff===''||(ff==='imm'&&x.immediate)||(ff==='blk'&&x.blocked.on)))
     .sort((a,b)=>rank(a)-rank(b)||String(b.created).localeCompare(String(a.created)));
   $('tickets').innerHTML=list.length?list.map(ticketHTML).join(''):
-    `<div class="empty">${data.length?'Ningún reporte coincide con los filtros.':'Aún no hay reportes. Registra una alerta o carga los reportes de ejemplo para visualizar el seguimiento.'}</div>`;
+    `<div class="empty">${data.length?'Ningún reporte coincide con los filtros.':'Aún no hay reportes. Registra uno o carga los reportes de ejemplo simulados para visualizar el seguimiento.'}</div>`;
 }
 
+/* ---------- Indicadores ---------- */
 function bars(map,alt){
   const e=Object.entries(map).sort((a,b)=>b[1]-a[1]);if(!e.length)return '<div class="empty">Sin datos todavía.</div>';
   const max=Math.max(...e.map(x=>x[1]));
   return e.map(([k,v])=>`<div class="bar"><span>${esc(k)}</span><div class="track"><i class="${alt?'alt':''}" style="width:${Math.round(v/max*100)}%"></i></div><b>${v}</b></div>`).join('');
 }
+function indCard(name,val,chipHTML,formula,meta){
+  return `<div class="ind"><h4>${name}</h4><div class="val">${val}</div>${chipHTML}<small><b>Cálculo:</b> ${formula}</small><small>${meta}</small></div>`;
+}
+function metaChip(v,meta){return v===null?'<span class="chip n">Por medir</span>':v>=meta?'<span class="chip g">Cumple la meta</span>':'<span class="chip a">Por debajo de la meta</span>'}
 function renderPanel(){
-  const n=data.length,closed=data.filter(x=>x.status==='Cerrado con verificación').length;
-  const urgOpen=data.filter(x=>x.status===URG).length;
-  const times=data.map(x=>{const l=(x.log||[]).find(l=>l.k==='estado'||l.k==='gestion');return l?(new Date(l.t)-new Date(x.created)):null}).filter(v=>v!==null&&v>=0);
-  let avg='—';if(times.length){const h=times.reduce((a,b)=>a+b,0)/times.length/36e5;avg=h<48?h.toFixed(1)+' h':(h/24).toFixed(1)+' días'}
-  $('kpis').innerHTML=`<div class="kpi"><small>Reportes registrados</small><b>${n}</b></div>
-   <div class="kpi"><small>Cerrados con verificación</small><b>${n?Math.round(closed/n*100):0}%</b></div>
-   <div class="kpi"><small>Atención inmediata pendiente</small><b>${urgOpen}</b></div>
-   <div class="kpi"><small>Tiempo medio de primera respuesta</small><b>${avg}</b></div>`;
+  $('simNote').hidden=!data.some(x=>x.demo);
+  const n=data.length,now=Date.now();
+  /* 1 trazabilidad */
+  const ok1=data.filter(x=>x.prioVal&&(x.manager.resp||x.status==='Por priorizar')).length,v1=pct(ok1,n);
+  /* 2 oportunidad de clasificación */
+  const base2=data.filter(x=>!x.immediate).filter(x=>{const l=x.log.find(l=>l.k==='clasif');const lim=PLAZO_H[x.urg]||72;return l||(now-new Date(x.created))/36e5>lim});
+  const ok2=base2.filter(x=>{const l=x.log.find(l=>l.k==='clasif');return l&&(new Date(l.t)-new Date(x.created))/36e5<=(PLAZO_H[x.urg]||72)}).length,v2=pct(ok2,base2.length);
+  /* 3 verificación */
+  const base3=data.filter(x=>x.status==='En verificación'||x.status==='Cerrada'),ok3=base3.filter(x=>x.verif.done).length,v3=pct(ok3,base3.length);
+  /* 4 retroalimentación */
+  const base4=data.filter(x=>x.status==='Cerrada'&&x.contact),ok4=base4.filter(x=>x.fb.sent).length,v4=pct(ok4,base4.length);
+  /* 5 facilidad de uso */
+  const t5=data.filter(x=>x.helped),ok5=t5.filter(x=>x.helped==='Sí').length,v5=pct(ok5,t5.length);
+  const secs=data.map(x=>x.secs).filter(s=>s!==null),avg=secs.length?Math.round(secs.reduce((a,b)=>a+b,0)/secs.length):null;
+  /* 6 recurrencia */
+  const g={};data.forEach(x=>{const k=x.area+' · '+x.hazard;g[k]=(g[k]||0)+1});
+  const rep=Object.entries(g).filter(e=>e[1]>1).sort((a,b)=>b[1]-a[1]),nrep=rep.reduce((a,e)=>a+e[1],0);
+  $('inds').innerHTML=
+    indCard('1. Trazabilidad completa',v1===null?'—':v1+' %',metaChip(v1,95),'reportes con clasificación validada y responsable (o asignación pendiente en «Por priorizar») ÷ total de reportes.','Meta: 95 % o más. '+ok1+' de '+n+'.')+
+    indCard('2. Oportunidad de clasificación',v2===null?'—':v2+' %',metaChip(v2,90),'reportes clasificados dentro del plazo interno ÷ reportes que ya debían estar clasificados (sin contar los de atención inmediata).','Meta: 90 % o más. Plazos de referencia del prototipo: 24 h (alta) y 72 h (programable). '+ok2+' de '+base2.length+'.')+
+    indCard('3. Verificación antes del cierre',v3===null?'—':v3+' %',metaChip(v3,100),'acciones ejecutadas con verificación en campo ÷ acciones ejecutadas que requieren verificación (en verificación o cerradas).','Meta: 100 % antes del cierre. El prototipo no deja cerrar sin evidencia. '+ok3+' de '+base3.length+'.')+
+    indCard('4. Retroalimentación al reportante',v4===null?'—':v4+' %',metaChip(v4,90),'reportes cerrados con resultado comunicado ÷ reportes cerrados con contacto autorizado.','Meta: 90 % o más. '+ok4+' de '+base4.length+'.')+
+    indCard('5. Facilidad de uso',v5===null?'—':v5+' %',metaChip(v5,90),'usuarios de prueba que completan el reporte sin ayuda ÷ total de usuarios de prueba.','Meta: 90 % o más y tiempo objetivo de hasta 120 s. '+(avg!==null?'Tiempo medio medido: '+avg+' s. ':'')+ok5+' de '+t5.length+'.')+
+    indCard('6. Recurrencia de peligros',nrep?nrep+' reportes':(n?'0 reportes':'—'),n?'<span class="chip n">Línea base</span>':'<span class="chip n">Por medir</span>','reportes repetidos del mismo peligro en el mismo proceso, agrupados por área y peligro.',rep.length?'Combinaciones repetidas: '+rep.slice(0,3).map(e=>esc(e[0])+' ('+e[1]+')').join('; ')+'. Debe bajar después de las acciones.':'Se compara en el tiempo: debe bajar después de las acciones.');
   const a={},h={};data.forEach(x=>{a[x.area]=(a[x.area]||0)+1;h[x.hazard]=(h[x.hazard]||0)+1});
   $('byArea').innerHTML=bars(a,false);$('byHazard').innerHTML=bars(h,true);
 }
 
 /* ---------- Gestión del ticket ---------- */
-function readManager(art){const m={};art.querySelectorAll('[data-f]').forEach(i=>m[i.dataset.f]=i.value.trim());return m}
+function readFields(art){const m={};art.querySelectorAll('[data-f]').forEach(i=>m[i.dataset.f]=i.type==='checkbox'?i.checked:i.value.trim());return m}
+function problems(m,target){
+  const p=[];
+  if(m.bOn&&(!m.bCause||!m.bOwner||!m.bReview))p.push('Bloqueo: indica causa, quién lo gestiona y fecha de revisión.');
+  if(m.vDone&&!m.vEvid)p.push('Verificación: indica la evidencia.');
+  if(target==='Cerrada'){
+    const f=[];if(!m.resp)f.push('responsable');if(!m.action)f.push('acción');if(!m.criteria)f.push('criterio de aceptación');
+    if(!(m.vDone&&m.vEvid))f.push('verificación en campo con evidencia');
+    if(f.length)p.push('Para cerrar falta: '+f.join(', ')+'.');
+    if(m.bOn)p.push('Resuelve el bloqueo antes de cerrar.');
+  }
+  return p;
+}
+function applyFields(x,m){
+  const t=new Date().toISOString(),pv=x.prioVal,ob=x.blocked.on,ov=x.verif.done,of=x.fb.sent;
+  x.manager={resp:m.resp,due:m.due,action:m.action,criteria:m.criteria,temp:m.temp};
+  x.prioVal=m.prioVal;
+  x.blocked={on:m.bOn,cause:m.bCause,owner:m.bOwner,review:m.bReview};
+  x.verif={done:m.vDone,evidence:m.vEvid,by:m.vBy};
+  x.fb={sent:m.fSent};
+  if(m.prioVal&&m.prioVal!==pv)x.log.push({t,k:'clasif',txt:'Prioridad validada: '+m.prioVal});
+  if(!ob&&m.bOn)x.log.push({t,k:'bloqueo',txt:'Alerta Bloqueada: '+m.bCause});
+  if(ob&&!m.bOn)x.log.push({t,k:'bloqueo',txt:'Bloqueo resuelto'});
+  if(!ov&&m.vDone)x.log.push({t,k:'verif',txt:'Verificación en campo registrada: '+m.vEvid});
+  if(!of&&m.fSent)x.log.push({t,k:'retro',txt:'Resultado comunicado a quien reportó'});
+}
 function kanbanText(x){
-  const m=x.manager||{};const t=x.desc.length>80?x.desc.slice(0,77)+'…':x.desc;
-  return ['TARJETA KANBAN · '+x.id,'Título: ['+x.hazard+'] '+x.area+' – '+t,'Columna sugerida: '+(KANBAN[x.status]||'Backlog'),'Prioridad: '+x.priority+(x.status===URG?' (atención inmediata)':''),'Responsable: '+(m.resp||'Por asignar'),'Acción preventiva: '+(m.action||'Por definir'),'Fecha límite: '+(m.due||'Por definir'),'Criterio de aceptación: '+(m.criteria||'Por definir'),'Origen: Alerta Preventiva 360 · observado el '+x.date+(x.place?' · '+x.place:'')].join('\n');
+  const m=x.manager,t=x.desc.length>80?x.desc.slice(0,77)+'…':x.desc;
+  const L=['TARJETA KANBAN · '+x.id,'Título: ['+x.hazard+'] '+x.area+' – '+t,'Columna actual: '+x.status+(x.blocked.on?' (BLOQUEADA)':''),'Urgencia percibida: '+x.urg+' · Prioridad validada: '+(x.prioVal||'sin validar'),'Responsable: '+(m.resp||'Por asignar'),'Acción: '+(m.action||'Por definir'),'Control temporal: '+(m.temp||'Por definir'),'Fecha de compromiso: '+(m.due||'Por definir'),'Criterio de aceptación: '+(m.criteria||'Por definir')];
+  if(x.blocked.on)L.push('Bloqueo: '+x.blocked.cause+' · Lo gestiona: '+x.blocked.owner+' · Revisión: '+x.blocked.review);
+  L.push('Origen: ALERTA SST 360 · '+fmt(x.created)+(x.place?' · '+x.place:''));
+  return L.join('\n');
 }
 $('tickets').addEventListener('toggle',e=>{const d=e.target;if(d.tagName==='DETAILS'){d.open?openSet.add(d.dataset.id):openSet.delete(d.dataset.id)}},true);
 $('tickets').addEventListener('click',e=>{
   const b=e.target.closest('button[data-act]');if(!b)return;
-  const art=b.closest('.ticket');const x=data.find(y=>y.id===art.dataset.id);if(!x)return;
+  const art=b.closest('.ticket'),x=data.find(y=>y.id===art.dataset.id);if(!x)return;
+  const m=readFields(art);
   if(b.dataset.act==='save'){
-    x.manager=readManager(art);
-    x.log.push({t:new Date().toISOString(),k:'gestion',txt:'Gestión actualizada'+(x.manager.resp?' · responsable: '+x.manager.resp:'')+(x.manager.due?' · vence: '+x.manager.due:'')});
+    const p=problems(m,x.status);if(p.length){toast(p.join(' '));return}
+    applyFields(x,m);x.log.push({t:new Date().toISOString(),k:'gestion',txt:'Gestión actualizada'+(m.resp?' · responsable: '+m.resp:'')+(m.due?' · compromiso: '+m.due:'')});
     persist();toast('Gestión guardada.');
   }
   if(b.dataset.act==='kanban'){
-    x.manager=readManager(art);persist();
-    $('dlgText').value=kanbanText(x);
+    const c=JSON.parse(JSON.stringify(x));applyFields(c,m);
+    $('dlgText').value=kanbanText(c);
     if($('dlg').showModal)$('dlg').showModal();else toast('Tu navegador no admite esta ventana.');
   }
 });
 $('tickets').addEventListener('change',e=>{
   const s=e.target.closest('select[data-act="status"]');if(!s)return;
-  const art=s.closest('.ticket');const x=data.find(y=>y.id===art.dataset.id);if(!x)return;
-  const m=readManager(art);const prev=x.status,next=s.value;
-  if(next==='Cerrado con verificación'&&(!m.resp||!m.action||!m.criteria)){
-    s.value=prev;toast('Para cerrar con verificación completa responsable, acción y criterio de cierre.');return;
-  }
-  x.manager=m;x.status=next;
-  x.log.push({t:new Date().toISOString(),k:'estado',txt:'Estado: '+prev+' → '+next});
+  const art=s.closest('.ticket'),x=data.find(y=>y.id===art.dataset.id);if(!x)return;
+  const m=readFields(art),prev=x.status,next=s.value,p=problems(m,next);
+  if(p.length){s.value=prev;toast(p.join(' '));return}
+  applyFields(x,m);x.status=next;
+  x.log.push({t:new Date().toISOString(),k:'estado',txt:'Columna: '+prev+' → '+next});
   persist();
 });
 
 /* ---------- Diálogo Kanban ---------- */
-$('dlgClose').onclick=()=>$('dlg').close();
 $('dlgCopy').onclick=()=>{
   const t=$('dlgText');t.select();
-  const fallback=()=>{try{document.execCommand('copy');toast('Tarjeta copiada.')}catch(e){toast('Selecciona el texto y cópialo con Ctrl+C.')}};
-  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t.value).then(()=>toast('Tarjeta copiada.'),fallback)}else fallback();
+  const fb=()=>{try{document.execCommand('copy');toast('Tarjeta copiada.')}catch(e){toast('Selecciona el texto y cópialo con Ctrl+C.')}};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t.value).then(()=>toast('Tarjeta copiada.'),fb)}else fb();
 };
 
-/* ---------- Ejemplos, CSV y borrado ---------- */
+/* ---------- Ejemplos simulados, CSV y borrado ---------- */
 function ago(days,hours){return new Date(Date.now()-days*864e5+(hours||0)*36e5).toISOString()}
-function mk(i,created,o){return Object.assign({id:'AP360-EJ0'+i,demo:true,created,date:created.slice(0,10),place:'',who:'',evidence:'',urgent:false,status:'Recibido',manager:{resp:'',action:'',due:'',criteria:''}},o)}
+function lg(c,h,k,txt){return {t:new Date(new Date(c).getTime()+h*36e5).toISOString(),k,txt}}
 $('demo').onclick=()=>{
   if(data.some(x=>x.demo)){toast('Los reportes de ejemplo ya están cargados.');return}
-  const c1=ago(5),c2=ago(4),c3=ago(6),c4=ago(3),c5=ago(9);
+  const c1=ago(2),c2=ago(6),c3=ago(5),c4=ago(9),c5=ago(1);
   const ex=[
-   mk(1,c1,{area:'Corte y preparación',kind:'Condición insegura',hazard:'Mecánico',priority:'Alta',place:'Sierra de corte, puesto 1',desc:'La guarda de la sierra de corte fue retirada y el disco queda expuesto durante la operación.',urgent:true,status:URG,log:[{t:c1,k:'crea',txt:'Reporte registrado y marcado como atención inmediata'}]}),
-   mk(2,c2,{area:'Soldadura',kind:'Condición insegura',hazard:'Químico',priority:'Media',place:'Puesto 3',desc:'La extracción localizada de humos de soldadura tiene baja succión y el humo permanece en la zona.',status:'En revisión',log:[{t:c2,k:'crea',txt:'Reporte registrado'},{t:new Date(new Date(c2).getTime()+5*36e5).toISOString(),k:'estado',txt:'Estado: Recibido → En revisión'}]}),
-   mk(3,c3,{area:'Almacén',kind:'Acto inseguro',hazard:'Biomecánico',priority:'Media',place:'Estantería alta',desc:'Se levantan cajas pesadas de forma manual hasta estantes altos sin ayuda mecánica.',status:'Acción en curso',manager:{resp:'Jefe de almacén',action:'Disponer de escalera con plataforma y un carro elevador para cargas mayores a 15 kg.',due:ago(-7).slice(0,10),criteria:'Cargas pesadas movidas solo con ayuda mecánica en tres inspecciones consecutivas.'},log:[{t:c3,k:'crea',txt:'Reporte registrado'},{t:new Date(new Date(c3).getTime()+20*36e5).toISOString(),k:'estado',txt:'Estado: Recibido → Acción en curso'}]}),
-   mk(4,c4,{area:'Logística',kind:'Incidente / casi accidente',hazard:'Caída de objetos / alturas',priority:'Alta',place:'Muelle de carga',desc:'Casi cae una estiba desde el nivel superior al desplazarla con el montacargas.',status:'En verificación',manager:{resp:'Coordinador de logística',action:'Reubicar la estiba, señalizar el límite de altura y capacitar al operador.',due:ago(-3).slice(0,10),criteria:'Estibas almacenadas por debajo del límite señalizado, verificado en recorrido.'},log:[{t:c4,k:'crea',txt:'Reporte registrado'},{t:new Date(new Date(c4).getTime()+3*36e5).toISOString(),k:'estado',txt:'Estado: Recibido → En revisión'},{t:new Date(new Date(c4).getTime()+30*36e5).toISOString(),k:'estado',txt:'Estado: En revisión → En verificación'}]}),
-   mk(5,c5,{area:'Ensamble y montaje',kind:'Condición insegura',hazard:'Locativo / orden y aseo',priority:'Baja',place:'Pasillo de tránsito',desc:'Los cables de las herramientas cruzan el pasillo y generan riesgo de tropiezo.',status:'Cerrado con verificación',manager:{resp:'Supervisor de ensamble',action:'Instalar canaleta y soportes aéreos para los cables.',due:ago(2).slice(0,10),criteria:'Pasillo libre de cables en la inspección de verificación.'},log:[{t:c5,k:'crea',txt:'Reporte registrado'},{t:new Date(new Date(c5).getTime()+8*36e5).toISOString(),k:'estado',txt:'Estado: Recibido → Acción en curso'},{t:ago(2),k:'estado',txt:'Estado: En verificación → Cerrado con verificación'}]})
+   blankTicket({id:'DEMO-A360-001',demo:true,created:c1,area:'Corte de materiales',kind:'Condición insegura',hazard:'Mecánico',place:'Equipo de corte',desc:'La guarda de protección de un equipo requiere revisión.',urg:'Alta',helped:'Sí',secs:95,log:[{t:c1,k:'crea',txt:'Reporte registrado'}]}),
+   blankTicket({id:'DEMO-A360-002',demo:true,created:c2,area:'Mantenimiento',kind:'Condición insegura',hazard:'Mecánico',place:'Equipo en intervención',desc:'No se verificó el bloqueo y etiquetado de energías antes de intervenir un equipo.',urg:'Alta',helped:'Sí',secs:110,status:'Pendiente',prioVal:'Alta',
+     manager:{resp:'Responsable de mantenimiento',due:dayISO(7),action:'Validar las tareas del procedimiento de bloqueo y etiquetado (acción Kanban ID 1).',criteria:'Tareas de mantenimiento validadas contra el procedimiento y registradas.',temp:'Verificar el bloqueo antes de cada intervención.'},
+     log:[{t:c2,k:'crea',txt:'Reporte registrado'},lg(c2,10,'clasif','Prioridad validada: Alta'),lg(c2,30,'estado','Columna: Por priorizar → Pendiente')]}),
+   blankTicket({id:'DEMO-A360-003',demo:true,created:c3,area:'Ensamble y montaje',kind:'Casi accidente',hazard:'Mecánico',place:'Zona de montaje',desc:'Casi cae una herramienta durante el montaje.',urg:'Alta',measure:'Sí',measureTxt:'Se detuvo la tarea y se informó al supervisor.',helped:'No',secs:170,status:'En ejecución',prioVal:'Alta',
+     manager:{resp:'Supervisor de ensamble',due:dayISO(5),action:'Seleccionar y disponer sistemas para asegurar las herramientas durante el ensamble y montaje (acción Kanban ID 2).',criteria:'Sistemas instalados y uso verificado en recorrido.',temp:'Acordonar la zona inferior durante el montaje.'},
+     blocked:{on:true,cause:'Pendiente la aprobación de la compra de los sistemas de sujeción.',owner:'Jefe de compras',review:dayISO(3)},
+     log:[{t:c3,k:'crea',txt:'Reporte registrado'},lg(c3,6,'clasif','Prioridad validada: Alta'),lg(c3,40,'estado','Columna: Pendiente → En ejecución'),lg(c3,60,'bloqueo','Alerta Bloqueada: Pendiente la aprobación de la compra de los sistemas de sujeción.')]}),
+   blankTicket({id:'DEMO-A360-004',demo:true,created:c4,area:'Corte de materiales',kind:'Condición insegura',hazard:'Mecánico',place:'Equipo de corte, parada de emergencia',desc:'La parada de emergencia respondió de forma intermitente en una inspección.',urg:'Alta',helped:'Sí',secs:80,status:'En verificación',prioVal:'Alta',
+     manager:{resp:'Responsable de mantenimiento',due:dayISO(-1),action:'Inspeccionar guardas, paradas de emergencia, cables y condiciones del equipo (acción Kanban ID 5).',criteria:'Lista de inspección diligenciada y hallazgos corregidos.',temp:''},
+     log:[{t:c4,k:'crea',txt:'Reporte registrado'},lg(c4,8,'clasif','Prioridad validada: Alta'),lg(c4,50,'estado','Columna: Por priorizar → En verificación')]}),
+   blankTicket({id:'DEMO-A360-005',demo:true,created:c5,area:'Logística',kind:'Sugerencia preventiva',hazard:'Físico',place:'Vía de tránsito',desc:'Estiba inestable sobre una vía de tránsito de montacargas.',urg:IMM,immediate:true,measure:'Sí',measureTxt:'Se aisló la zona y se avisó al supervisor.',helped:'Sí',secs:60,
+     log:[{t:c5,k:'crea',txt:'Reporte registrado con urgencia: requiere atención inmediata'}]})
   ];
-  data=data.concat(ex);persist();toast('Se cargaron 5 reportes de ejemplo (datos ficticios).');
+  data=data.concat(ex);persist();toast('Se cargaron 5 reportes de ejemplo simulados.');
 };
 function cell(v){v=String(v==null?'':v);if(/^[=+\-@\t\r]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'}
 $('csv').onclick=()=>{
   if(!data.length){toast('No hay reportes para exportar.');return}
-  const cols=['id','created','area','kind','hazard','priority','date','place','desc','who','evidence','urgent','status','resp','due','action','criteria'];
-  const rows=data.map(r=>cols.map(c=>cell(['resp','due','action','criteria'].includes(c)?(r.manager||{})[c]:r[c])).join(';'));
-  const out=[cols.join(';'),...rows].join('\n');
-  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+out],{type:'text/csv;charset=utf-8'}));a.download='alertas_preventivas.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),500);
+  const cols=['id','created','area','kind','hazard','place','desc','urg','immediate','measure','measureTxt','evidence','contact','helped','secs','status','prioVal','resp','due','action','criteria','temp','bloqueada','bCause','bOwner','bReview','verificado','vEvid','vBy','retroalimentado','simulado'];
+  const flat=r=>({...r,resp:r.manager.resp,due:r.manager.due,action:r.manager.action,criteria:r.manager.criteria,temp:r.manager.temp,bloqueada:r.blocked.on,bCause:r.blocked.cause,bOwner:r.blocked.owner,bReview:r.blocked.review,verificado:r.verif.done,vEvid:r.verif.evidence,vBy:r.verif.by,retroalimentado:r.fb.sent,simulado:!!r.demo});
+  const out=[cols.join(';'),...data.map(r=>{const f=flat(r);return cols.map(c=>cell(f[c])).join(';')})].join('\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+out],{type:'text/csv;charset=utf-8'}));a.download='alerta_sst_360_reportes.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),500);
 };
 $('clear').onclick=()=>{
   if(!data.length){toast('No hay datos para borrar.');return}
-  if(confirm('¿Borrar los reportes de demostración de este navegador?')){data=[];openSet.clear();persist()}
+  if(confirm('¿Borrar los reportes de demostración de este navegador?')){data=[];openSet.clear();colFilter='';persist()}
 };
 
 /* ---------- Inicio ---------- */
-initFilters();load();resetDate();render();
+initFilters();load();syncForm();render();
+if(location.hash==='#reportar')go('form');
 })();
 </script>
 </body>
