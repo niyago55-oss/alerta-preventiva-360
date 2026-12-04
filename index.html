@@ -1,0 +1,558 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Alerta Preventiva 360 | MetalMecánica Andina</title>
+<style>
+:root{--n:#1f2f3c;--t:#17783f;--tl:#ffc20e;--y:#ffc20e;--o:#f26b1d;--bl:#1565c0;--bg:#f1f4f6;--ink:#172b3d;--mut:#586b7c;--line:#d9e1e7;--red:#c62828;--redbg:#fde8e6;--amb:#7a5a00;--ambbg:#fff1c2;--grn:#17603a;--grnbg:#e1f3ea}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:var(--ink)}
+header{background:linear-gradient(110deg,#17232d,#2a4254);color:#fff;padding:28px max(20px,calc((100% - 1100px)/2))}
+.hwrap{display:flex;gap:28px;align-items:center;justify-content:space-between}
+.htext{flex:1 1 380px}
+.hart{flex:0 1 470px;min-width:260px}
+.hart svg{width:100%;height:auto;display:block}
+.stripe{height:12px;background:repeating-linear-gradient(135deg,#ffc20e 0 16px,#1b1b1b 16px 32px)}
+.banner{display:flex;align-items:flex-end;gap:14px;margin:0 0 14px}
+.banner svg{flex:none}
+.bubble{position:relative;background:#fff6d6;border:2px solid var(--y);border-radius:16px;padding:11px 16px;font-weight:bold;color:var(--n);max-width:440px;margin-bottom:30px}
+.bubble::before{content:"";position:absolute;left:-12px;bottom:16px;border:8px solid transparent;border-left:0;border-right:10px solid var(--y)}
+.legend{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 16px}
+.lg{padding:6px 12px;border-radius:20px;font-size:13px;font-weight:bold}
+.lb{background:#e3f0fd;color:#0d47a1}.ly{background:#fff4c2;color:#7a5a00}.lr{background:#fde8e6;color:#8d2a24}.lgr{background:#e1f3ea;color:#17603a}
+header small{color:var(--tl);letter-spacing:1.5px;font-weight:bold}
+h1{font-size:36px;margin:10px 0}
+header p{max-width:700px;color:#d7e6ed;line-height:1.5;margin:0}
+.wrap{max-width:1100px;margin:22px auto;padding:0 16px}
+.notice{background:#fff5dd;border:1px solid #efd28a;padding:13px;border-radius:10px;font-size:13px;line-height:1.5;margin-bottom:16px}
+.notice.warn{background:var(--redbg);border-color:#e5a39e;color:#6e1d18}
+.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.stat,.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px}
+.stat small{color:var(--mut)}
+.stat b{display:block;font-size:26px;color:var(--n);margin-top:5px}
+.stat.urg b{color:var(--red)}
+.stats .stat:nth-child(1){border-top:5px solid #546e7a}
+.stats .stat:nth-child(2){border-top:5px solid var(--bl)}
+.stats .stat:nth-child(3){border-top:5px solid var(--y)}
+.stats .stat:nth-child(4){border-top:5px solid var(--red)}
+.stats .stat:nth-child(5){border-top:5px solid var(--t)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
+.tab,button{border:1px solid var(--line);border-radius:9px;padding:11px 14px;background:#fff;color:var(--n);font:inherit;font-weight:bold;cursor:pointer}
+button:hover{border-color:#a9bccb}
+.tab[aria-selected="true"]{background:var(--n);color:#fff;border-color:var(--n);box-shadow:inset 0 -5px 0 var(--y)}
+:focus-visible{outline:3px solid #1d8fe0;outline-offset:2px}
+.panel{display:none}.panel.active{display:block}
+.card h2{color:var(--n);margin:0 0 6px;font-size:22px}
+.card h3.sec{color:var(--n);margin:22px 0 8px;font-size:16px}
+.sub{color:var(--mut);font-size:13px;line-height:1.5;margin:0 0 18px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+label{font-weight:bold;font-size:13px;display:block;margin-bottom:6px}
+input,select,textarea{width:100%;padding:11px;border:1px solid #b9c8d4;border-radius:8px;font:14px system-ui,Arial,sans-serif;background:#fff;color:var(--ink)}
+textarea{min-height:90px;resize:vertical}
+.full{grid-column:1/-1}
+.hint{font-size:12px;color:var(--mut);margin-top:5px}
+.primary{background:var(--t);color:#fff;border:0}
+.primary:hover{background:#115c30}
+.danger{color:var(--red)}
+.actions{display:flex;gap:9px;margin-top:16px;flex-wrap:wrap}
+.check{display:flex;gap:10px;align-items:flex-start;background:var(--redbg);border:1px solid #e5a39e;border-radius:10px;padding:12px}
+.check input{width:auto;margin-top:3px}
+.check label{margin:0;font-weight:normal;font-size:14px}
+#urgAlert{display:none;margin-top:12px}
+#urgAlert.show{display:block}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}
+.step{background:#f7f9fa;border:1px solid var(--line);border-left:6px solid var(--y);border-radius:10px;padding:13px}
+.step:nth-child(1){border-left-color:var(--bl)}.step:nth-child(2){border-left-color:var(--y)}.step:nth-child(3){border-left-color:var(--o)}.step:nth-child(4){border-left-color:var(--t)}
+.step b{display:block;color:var(--t);font-size:13px;margin-bottom:7px}
+.step span{font-size:13px;line-height:1.4}
+.ticket{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px;margin:12px 0}
+.ticket.urgent{border:2px solid var(--red);background:#fffafa}
+.thead{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:flex-start}
+.ticket h3{margin:0;color:var(--n);font-size:15px}
+.ticket p{font-size:13px;line-height:1.55;color:#42586a;margin:8px 0}
+.tag{font-size:12px;padding:4px 9px;border-radius:20px;background:#e9f1f5;color:#2c4559;white-space:nowrap}
+.high{background:var(--redbg);color:#8d2a24}.med{background:var(--ambbg);color:var(--amb)}.low{background:var(--grnbg);color:var(--grn)}
+.gestion{border-top:1px dashed var(--line);margin-top:10px;padding-top:12px}
+.gestion .grid{grid-template-columns:1fr 1fr 1fr}
+.ticket details{margin-top:10px;font-size:13px}
+.ticket summary{cursor:pointer;font-weight:bold;color:var(--n)}
+.log{list-style:none;margin:8px 0 0;padding:0}
+.log li{padding:6px 0;border-bottom:1px solid #eef3f6;color:#42586a}
+.log time{color:var(--mut);margin-right:8px}
+.filters{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:6px}
+.empty{text-align:center;color:var(--mut);padding:30px;border:1px dashed #bacbd6;border-radius:10px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:8px}
+.kpi{background:#f3f8fa;border:1px solid var(--line);border-radius:10px;padding:13px}
+.kpi small{color:var(--mut);display:block}
+.kpi b{font-size:24px;color:var(--n)}
+.cols2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.bar{display:grid;grid-template-columns:150px 1fr 28px;gap:8px;align-items:center;font-size:13px;margin:7px 0}
+.track{background:#e8eff4;border-radius:6px;height:12px;overflow:hidden}
+.track i{display:block;height:100%;background:var(--o);border-radius:6px}
+.track i.alt{background:var(--bl)}
+.course{margin-top:16px;padding-top:14px;border-top:1px solid rgba(255,255,255,.25);color:#d7e6ed;font-size:13px;line-height:1.6;max-width:760px}
+.course b{color:#fff}
+.foot{text-align:center;color:#51626f;font-size:13px;padding:26px 16px;line-height:1.6}
+.foot p{margin:2px 0}
+.foot::before{content:"";display:block;height:8px;max-width:220px;margin:0 auto 18px;border-radius:4px;background:repeating-linear-gradient(135deg,#ffc20e 0 10px,#1b1b1b 10px 20px)}
+.foot .ftitle{color:var(--n);font-weight:bold;font-size:14px}
+.foot .fteam{margin-top:12px;color:var(--n)}
+.team{list-style:none;margin:4px 0 12px;padding:0}
+.team li{margin:2px 0}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--n);color:#fff;padding:12px 18px;border-radius:10px;font-size:14px;max-width:90vw;display:none;z-index:20}
+#toast.show{display:block}
+dialog{border:1px solid var(--line);border-radius:14px;padding:18px;width:min(560px,92vw)}
+dialog::backdrop{background:rgba(16,43,70,.5)}
+dialog textarea{min-height:230px;font-family:ui-monospace,Consolas,monospace;font-size:13px}
+@media(max-width:800px){.hwrap{flex-direction:column;align-items:stretch}.banner svg{width:64px;height:86px}.stats{grid-template-columns:1fr 1fr}.grid,.gestion .grid,.filters,.cols2{grid-template-columns:1fr}.full{grid-column:auto}.steps,.kpis{grid-template-columns:1fr 1fr}h1{font-size:28px}.bar{grid-template-columns:110px 1fr 24px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+<defs>
+<symbol id="gear" viewBox="-50 -50 100 100">
+ <g fill="currentColor">
+  <circle r="31"/>
+  <rect id="gt" x="-7" y="-47" width="14" height="19" rx="3"/>
+  <use href="#gt" transform="rotate(45)"/><use href="#gt" transform="rotate(90)"/><use href="#gt" transform="rotate(135)"/>
+  <use href="#gt" transform="rotate(180)"/><use href="#gt" transform="rotate(225)"/><use href="#gt" transform="rotate(270)"/><use href="#gt" transform="rotate(315)"/>
+ </g>
+ <circle r="13" fill="#17232d" opacity=".55"/>
+</symbol>
+
+<symbol id="chibiA" viewBox="0 0 200 270">
+ <ellipse cx="100" cy="264" rx="62" ry="6" fill="#000" opacity=".18"/>
+ <rect x="76" y="210" width="22" height="46" rx="8" fill="#2b3a55"/><rect x="102" y="210" width="22" height="46" rx="8" fill="#2b3a55"/>
+ <rect x="68" y="248" width="32" height="15" rx="7" fill="#1a1f2b"/><rect x="100" y="248" width="32" height="15" rx="7" fill="#1a1f2b"/>
+ <rect x="62" y="138" width="76" height="82" rx="16" fill="#eef2f5"/>
+ <rect x="66" y="142" width="68" height="76" rx="12" fill="#f26b1d"/>
+ <path d="M88 142l12 16 12-16z" fill="#eef2f5"/>
+ <rect x="66" y="170" width="68" height="9" fill="#e8f1f5"/><rect x="66" y="194" width="68" height="9" fill="#e8f1f5"/>
+ <path d="M100 158v60" stroke="#c4540f" stroke-width="2"/>
+ <rect x="42" y="146" width="24" height="60" rx="12" fill="#eef2f5"/><circle cx="54" cy="208" r="11" fill="#ffe2cf"/>
+ <rect x="134" y="146" width="24" height="56" rx="12" fill="#eef2f5"/>
+ <rect x="138" y="168" width="44" height="58" rx="6" fill="#8a5a2b"/><rect x="143" y="175" width="34" height="46" rx="3" fill="#fff"/>
+ <path d="M148 188l5 5 9-10" stroke="#17783f" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+ <path d="M148 203h24M148 211h18" stroke="#9fb0bd" stroke-width="3" stroke-linecap="round"/>
+ <circle cx="146" cy="204" r="11" fill="#ffe2cf"/>
+ <ellipse cx="100" cy="90" rx="56" ry="58" fill="#2a2140"/>
+ <ellipse cx="100" cy="96" rx="46" ry="46" fill="#ffe2cf"/>
+ <path d="M54 92q-6 40 10 56l4-52z" fill="#2a2140"/><path d="M146 92q6 40-10 56l-4-52z" fill="#2a2140"/>
+ <path d="M54 86L62 100L74 88L86 102L98 88L112 102L124 88L138 100L146 86Z" fill="#2a2140"/>
+ <g id="eyeA">
+  <ellipse cx="80" cy="116" rx="11" ry="14" fill="#fff"/><ellipse cx="80" cy="117" rx="9" ry="12" fill="#2f6fd6"/>
+  <ellipse cx="80" cy="118" rx="5" ry="8" fill="#14264a"/><circle cx="84" cy="111" r="4" fill="#fff"/><circle cx="77" cy="122" r="2" fill="#fff" opacity=".8"/>
+  <path d="M67 108q13-10 26 0" stroke="#2a2140" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+ </g>
+ <use href="#eyeA" transform="translate(40 0)"/>
+ <ellipse cx="66" cy="132" rx="8" ry="4.5" fill="#ff8fa3" opacity=".5"/><ellipse cx="134" cy="132" rx="8" ry="4.5" fill="#ff8fa3" opacity=".5"/>
+ <path d="M91 135q9 10 18 0z" fill="#b5483f"/>
+ <path d="M46 80C46 40 72 20 100 20s54 20 54 60z" fill="#ffc20e"/>
+ <rect x="92" y="20" width="16" height="58" rx="7" fill="#f5a800"/>
+ <path d="M62 56q8-20 30-24" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none" opacity=".55"/>
+ <rect x="38" y="74" width="124" height="13" rx="6.5" fill="#f5a800"/><rect x="38" y="74" width="124" height="5" rx="2.5" fill="#ffd54a"/>
+</symbol>
+
+<symbol id="chibiB" viewBox="0 0 200 270">
+ <ellipse cx="100" cy="264" rx="62" ry="6" fill="#000" opacity=".18"/>
+ <rect x="76" y="210" width="22" height="46" rx="8" fill="#3a4048"/><rect x="102" y="210" width="22" height="46" rx="8" fill="#3a4048"/>
+ <rect x="68" y="248" width="32" height="15" rx="7" fill="#5b3a1e"/><rect x="100" y="248" width="32" height="15" rx="7" fill="#5b3a1e"/>
+ <rect x="62" y="138" width="76" height="82" rx="16" fill="#c58b4a"/>
+ <rect x="62" y="176" width="76" height="8" fill="#ffc20e"/><rect x="62" y="198" width="76" height="8" fill="#ffc20e"/>
+ <path d="M86 138l14 14 14-14z" fill="#9c6a2f"/>
+ <rect x="42" y="146" width="24" height="60" rx="12" fill="#b57a3a"/><circle cx="54" cy="210" r="12" fill="#4e342e"/>
+ <path d="M148 208L176 156" stroke="#4b4b4b" stroke-width="7" stroke-linecap="round"/>
+ <rect x="134" y="146" width="24" height="56" rx="12" fill="#b57a3a"/><circle cx="148" cy="208" r="12" fill="#4e342e"/>
+ <circle cx="178" cy="152" r="5" fill="#9aa5ab"/>
+ <g stroke-linecap="round" fill="none" stroke-width="4">
+  <path d="M178 148l12-16" stroke="#ffc20e"/><path d="M180 152l16 2" stroke="#ff8a00"/><path d="M176 146l-14-14" stroke="#ffc20e"/><path d="M178 144l2-20" stroke="#ff8a00"/>
+ </g>
+ <circle cx="192" cy="126" r="3" fill="#ffc20e"/><circle cx="168" cy="124" r="2.5" fill="#ff8a00"/><circle cx="197" cy="142" r="2" fill="#ffc20e"/>
+ <ellipse cx="100" cy="90" rx="56" ry="58" fill="#3a74d9"/>
+ <ellipse cx="100" cy="96" rx="46" ry="46" fill="#ffe2cf"/>
+ <path d="M54 92q-6 40 10 56l4-52z" fill="#3a74d9"/><path d="M146 92q6 40-10 56l-4-52z" fill="#3a74d9"/>
+ <path d="M54 86L62 100L74 88L86 102L98 88L112 102L124 88L138 100L146 86Z" fill="#3a74d9"/>
+ <g id="eyeB">
+  <ellipse cx="80" cy="116" rx="11" ry="14" fill="#fff"/><ellipse cx="80" cy="117" rx="9" ry="12" fill="#1fa56a"/>
+  <ellipse cx="80" cy="118" rx="5" ry="8" fill="#0d3b28"/><circle cx="84" cy="111" r="4" fill="#fff"/><circle cx="77" cy="122" r="2" fill="#fff" opacity=".8"/>
+  <path d="M67 108q13-10 26 0" stroke="#22407a" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+ </g>
+ <use href="#eyeB" transform="translate(40 0)"/>
+ <rect x="60" y="102" width="80" height="30" rx="13" fill="#bfe9ff" fill-opacity=".3" stroke="#5fb3dd" stroke-width="2.5"/>
+ <ellipse cx="66" cy="134" rx="8" ry="4.5" fill="#ff8fa3" opacity=".5"/><ellipse cx="134" cy="134" rx="8" ry="4.5" fill="#ff8fa3" opacity=".5"/>
+ <path d="M90 137q10 12 20 0z" fill="#8a2f2a"/>
+ <path d="M48 82C44 30 156 30 152 82z" fill="#37474f"/>
+ <rect x="58" y="48" width="84" height="28" rx="8" fill="#263238"/>
+ <rect x="66" y="54" width="68" height="16" rx="4" fill="#0f1a20"/><path d="M72 58h26" stroke="#5d7a8a" stroke-width="3" stroke-linecap="round"/>
+ <rect x="42" y="76" width="116" height="9" rx="4.5" fill="#ffc20e"/>
+</symbol>
+</defs>
+</svg>
+<header>
+<div class="hwrap"><div class="htext">
+  <small>METALMECÁNICA ANDINA S.A. · PROTOTIPO ACADÉMICO</small>
+  <h1>Alerta Preventiva 360</h1>
+  <p>Canal de participación para reportar actos y condiciones inseguras, priorizar la atención y hacer visible el seguimiento preventivo.</p>
+  <div class="course">
+    <b>Agilísimo para la Seguridad y Salud en el Trabajo</b> · Código 153049322<br>
+    Fase 6 · Diseño y prototipado de solución innovadora para optimizar el SG-SST
+  </div>
+</div><div class="hart"><svg viewBox="0 0 520 320" role="img" aria-label="Ilustración estilo anime de dos trabajadoras de una planta metalmecánica: una inspectora de seguridad con casco y una soldadora con careta levantada">
+ <defs>
+  <clipPath id="hc"><rect width="520" height="320" rx="22"/></clipPath>
+  <pattern id="hz" width="28" height="28" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="14" height="28" fill="#ffc20e"/><rect x="14" width="14" height="28" fill="#1b1b1b"/></pattern>
+ </defs>
+ <g clip-path="url(#hc)">
+  <rect width="520" height="320" fill="#223646"/>
+  <circle cx="400" cy="70" r="46" fill="#ffc20e" opacity=".16"/>
+  <use href="#gear" x="22" y="8" width="84" height="84" style="color:#f26b1d"/>
+  <use href="#gear" x="98" y="26" width="50" height="50" style="color:#ffc20e"/>
+  <rect x="452" y="30" width="24" height="70" fill="#3b5368"/><rect x="452" y="38" width="24" height="8" fill="#e53935"/><rect x="452" y="54" width="24" height="8" fill="#e53935"/>
+  <circle cx="466" cy="22" r="10" fill="#fff" opacity=".22"/><circle cx="482" cy="8" r="8" fill="#fff" opacity=".18"/>
+  <path d="M24 262V132l80-40v40l80-40v40l80-40v40l80-40v40l80-40v40l80-40V262z" fill="#2f4658"/>
+  <g fill="#ffc20e" opacity=".75">
+   <rect x="40" y="170" width="36" height="22" rx="3"/><rect x="100" y="170" width="36" height="22" rx="3"/><rect x="340" y="170" width="36" height="22" rx="3"/><rect x="400" y="170" width="36" height="22" rx="3"/><rect x="460" y="170" width="36" height="22" rx="3"/>
+  </g>
+  <rect y="262" width="520" height="58" fill="#17232d"/>
+  <rect y="292" width="520" height="12" fill="url(#hz)"/>
+  <rect x="79" y="232" width="6" height="34" fill="#90a4ae"/>
+  <polygon points="82,186 112,238 52,238" fill="#ffc20e" stroke="#1b1b1b" stroke-width="5" stroke-linejoin="round"/>
+  <text x="82" y="228" font-size="30" font-weight="bold" text-anchor="middle" fill="#1b1b1b" font-family="Arial,sans-serif">!</text>
+  <rect x="479" y="246" width="6" height="18" fill="#90a4ae"/>
+  <rect x="460" y="202" width="44" height="44" rx="8" fill="#17783f"/>
+  <path d="M470 224l9 9 17-20" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <use href="#chibiA" x="150" y="58" width="150" height="203"/>
+  <use href="#chibiB" x="288" y="58" width="150" height="203"/>
+ </g>
+</svg></div></div>
+</header>
+<div class="stripe"></div>
+
+<main class="wrap">
+  <div class="notice"><b>Demostración académica:</b> los datos se guardan únicamente en este navegador. No se envían a la empresa ni a responsables reales, no generan alertas externas y no sustituyen los canales oficiales. Ante peligro grave o inminente, informa y actúa de inmediato.</div>
+  <div class="notice warn" id="storeWarn" hidden><b>Sin almacenamiento local:</b> este navegador bloquea el guardado. Puedes usar el prototipo, pero los reportes se perderán al cerrar o recargar la página.</div>
+
+  <section class="stats" aria-live="polite" aria-label="Resumen de reportes">
+    <div class="stat"><small>Reportes en este navegador</small><b id="total">0</b></div>
+    <div class="stat"><small>Recibidos</small><b id="new">0</b></div>
+    <div class="stat"><small>En gestión</small><b id="progress">0</b></div>
+    <div class="stat urg"><small>Atención inmediata</small><b id="urgent">0</b></div>
+    <div class="stat"><small>Cerrados verificados</small><b id="closed">0</b></div>
+  </section>
+
+  <nav class="tabs" role="tablist" aria-label="Secciones">
+    <button class="tab" role="tab" aria-selected="true" data-id="form">＋ Registrar alerta</button>
+    <button class="tab" role="tab" aria-selected="false" data-id="board">▤ Seguimiento</button>
+    <button class="tab" role="tab" aria-selected="false" data-id="panel">▥ Panel de indicadores</button>
+    <button class="tab" role="tab" aria-selected="false" data-id="flow">↗ Cómo funciona</button>
+  </nav>
+
+  <!-- REGISTRAR -->
+  <section class="panel active" id="form" role="tabpanel">
+    <div class="card">
+      <div class="banner"><svg viewBox="0 0 200 270" width="84" height="113" aria-hidden="true" focusable="false"><use href="#chibiA" width="200" height="270"/></svg><div class="bubble">¿Viste algo que puede causar un accidente? Cuéntalo aquí, sin culpas.</div></div>
+      <h2>Registrar acto o condición insegura</h2>
+      <p class="sub">Describe lo observado de forma clara, sin atribuir culpas. Los campos con * son obligatorios.</p>
+      <form id="f">
+        <div class="grid">
+          <div><label for="area">Área o proceso *</label>
+            <select id="area" required><option value="">Seleccionar</option><option>Corte y preparación</option><option>Soldadura</option><option>Ensamble y montaje</option><option>Mantenimiento</option><option>Logística</option><option>Almacén</option><option>Otra área</option></select></div>
+          <div><label for="kind">Tipo de reporte *</label>
+            <select id="kind" required><option value="">Seleccionar</option><option>Condición insegura</option><option>Acto inseguro</option><option>Incidente / casi accidente</option><option>Oportunidad de mejora</option></select></div>
+          <div><label for="hazard">Peligro observado *</label>
+            <select id="hazard" required><option value="">Seleccionar</option><option>Mecánico</option><option>Eléctrico</option><option>Químico</option><option>Físico</option><option>Biomecánico</option><option>Locativo / orden y aseo</option><option>Caída de objetos / alturas</option><option>Otro</option></select></div>
+          <div><label for="priority">Prioridad percibida *</label>
+            <select id="priority" required><option value="">Seleccionar</option><option>Alta</option><option>Media</option><option>Baja</option></select>
+            <div class="hint">La clasificación definitiva corresponde a personal competente.</div></div>
+          <div><label for="date">Fecha de observación *</label><input id="date" type="date" required></div>
+          <div><label for="place">Ubicación específica</label><input id="place" placeholder="Ej. zona de pulido, puesto 2"></div>
+          <div class="full"><label for="desc">¿Qué observaste? *</label><textarea id="desc" required placeholder="Describe el hecho, equipo o situación..."></textarea></div>
+          <div class="full check">
+            <input type="checkbox" id="imminent">
+            <label for="imminent"><b>Hay un peligro grave o inminente ahora mismo.</b> Marca esta casilla si alguien puede lastimarse en este momento.</label>
+          </div>
+          <div class="full" id="urgAlert" role="alert"><div class="notice warn" style="margin:0"><b>Actúa primero, registra después.</b> Si es seguro hacerlo, detén la tarea, aleja a las personas de la zona y avisa de inmediato a tu supervisor o al responsable del SG-SST. Este registro no reemplaza el aviso directo. Quedará marcado como <b>atención inmediata</b> y no esperará al siguiente Sprint.</div></div>
+          <div><label for="who">Nombre (opcional)</label><input id="who" placeholder="Puedes dejarlo en blanco" autocomplete="off">
+            <div class="hint">Reportar de forma anónima es válido. El nombre solo se guarda si lo escribes.</div></div>
+          <div><label for="evidence">Referencia de evidencia (opcional)</label><input id="evidence" placeholder="Ej. foto tomada / código de evidencia">
+            <div class="hint">Esta versión no adjunta archivos.</div></div>
+        </div>
+        <div class="actions"><button class="primary" type="submit">Registrar reporte</button><button type="reset">Limpiar formulario</button></div>
+      </form>
+    </div>
+  </section>
+
+  <!-- SEGUIMIENTO -->
+  <section class="panel" id="board" role="tabpanel">
+    <div class="card">
+      <div class="banner"><svg viewBox="0 0 200 270" width="84" height="113" aria-hidden="true" focusable="false"><use href="#chibiB" width="200" height="270"/></svg><div class="bubble">Cada alerta tiene responsable, plazo y cierre verificado.</div></div>
+      <h2>Tablero de seguimiento</h2>
+      <p class="sub">Simula la trazabilidad de los reportes generados localmente. El responsable competente valida el riesgo, define la acción y verifica su eficacia. Para cerrar un reporte se exige responsable, acción y criterio de cierre.</p>
+      <div class="filters">
+        <div><label for="fStatus">Estado</label><select id="fStatus"></select></div>
+        <div><label for="fArea">Área</label><select id="fArea"></select></div>
+        <div><label for="fPrio">Prioridad</label><select id="fPrio"><option value="">Todas</option><option>Alta</option><option>Media</option><option>Baja</option></select></div>
+      </div>
+      <div id="tickets"></div>
+      <div class="actions">
+        <button id="demo">Cargar reportes de ejemplo</button>
+        <button id="csv">Exportar reportes CSV</button>
+        <button id="clear" class="danger">Borrar datos de demostración</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- PANEL -->
+  <section class="panel" id="panel" role="tabpanel">
+    <div class="card">
+      <div class="banner"><svg viewBox="0 0 200 270" width="84" height="113" aria-hidden="true" focusable="false"><use href="#chibiA" width="200" height="270"/></svg><div class="bubble">Lo que se mide se puede mejorar.</div></div>
+      <h2>Panel de indicadores</h2>
+      <p class="sub">Indicadores calculados con los reportes de este navegador. Sirven para sustentar el impacto esperado en la gestión preventiva.</p>
+      <div class="kpis" id="kpis"></div>
+      <div class="cols2">
+        <div><h3 class="sec">Reportes por área</h3><div id="byArea"></div></div>
+        <div><h3 class="sec">Reportes por tipo de peligro</h3><div id="byHazard"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FLUJO -->
+  <section class="panel" id="flow" role="tabpanel">
+    <div class="card">
+      <div class="banner"><svg viewBox="0 0 200 270" width="84" height="113" aria-hidden="true" focusable="false"><use href="#chibiB" width="200" height="270"/></svg><div class="bubble">Del reporte a la acción: nada queda sin respuesta.</div></div>
+      <h2>Flujo de atención propuesto</h2>
+      <p class="sub">La innovación conecta la observación del trabajador con el seguimiento preventivo y la retroalimentación.</p>
+      <div class="steps">
+        <div class="step"><b>1. Detectar</b><span>El trabajador identifica un acto, condición, incidente u oportunidad de mejora.</span></div>
+        <div class="step"><b>2. Reportar</b><span>Registra área, peligro, descripción y prioridad percibida. Si el peligro es grave o inminente, el reporte se marca de inmediato.</span></div>
+        <div class="step"><b>3. Priorizar</b><span>El responsable competente valida el riesgo y define acción, responsable y fecha límite.</span></div>
+        <div class="step"><b>4. Verificar</b><span>Se documenta la acción, la evidencia, la eficacia y la retroalimentación. No se cierra sin criterio de cierre.</span></div>
+      </div>
+      <h3 class="sec">Conexión con el Centro de Control Preventivo</h3>
+      <p class="sub">Los reportes validados se convierten en tarjetas del tablero Kanban de la Fase 5 con el botón «Copiar tarjeta Kanban», que incluye responsable, plazo y criterio de aceptación, y sugiere la columna según el estado. Los peligros graves o inminentes requieren control inmediato y nunca esperan al siguiente Sprint.</p>
+      <h3 class="sec">Indicadores propuestos</h3>
+      <p class="sub">Tiempo promedio de primera respuesta, porcentaje de reportes cerrados con verificación, reportes de atención inmediata pendientes y distribución de reportes por área y peligro.</p>
+      <h3 class="sec">Código de colores</h3>
+      <div class="legend"><span class="lg lb">Azul: acción obligatoria o reportes recibidos</span><span class="lg ly">Amarillo: advertencia o en gestión</span><span class="lg lr">Rojo: peligro o atención inmediata</span><span class="lg lgr">Verde: condición segura o cerrado con verificación</span></div>
+      <div class="notice"><b>Actores:</b> trabajadores, supervisores, responsable del SG-SST y equipo de apoyo. <b>Procesos fortalecidos:</b> identificación de peligros, reporte e investigación, intervención de riesgos, seguimiento y mejora continua.</div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <p class="ftitle">Agilísimo para la Seguridad y Salud en el Trabajo · Código 153049322</p>
+    <p>Fase 6 · Diseño y prototipado de solución innovadora para optimizar el SG-SST</p>
+    <p>Alerta Preventiva 360 · Grupo 3</p>
+    <p class="fteam"><b>Estudiantes participantes</b></p>
+    <ul class="team">
+      <li>Nidia Yanet González Roa</li>
+      <li>Alba Lizeth Osma Parra</li>
+      <li>Luz Elena Quiroga Rodríguez</li>
+      <li>Lized Tatiana Rodríguez Rodríguez</li>
+    </ul>
+    <p>Universidad Nacional Abierta y a Distancia (UNAD)</p>
+  </footer>
+</main>
+
+<dialog id="dlg">
+  <h2 style="margin-top:0;color:var(--n)">Tarjeta Kanban</h2>
+  <p class="sub">Copia este texto y pégalo como tarjeta en tu tablero de la Fase 5.</p>
+  <textarea id="dlgText" readonly aria-label="Texto de la tarjeta Kanban"></textarea>
+  <div class="actions"><button class="primary" id="dlgCopy">Copiar texto</button><button id="dlgClose">Cerrar</button></div>
+</dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+const K='ap360_demo_v2';
+const URG='Requiere atención inmediata';
+const STATES=['Recibido','En revisión','Acción en curso','En verificación','Cerrado con verificación',URG];
+const IN_PROGRESS=['En revisión','Acción en curso','En verificación'];
+/* Columna sugerida del Kanban. Ajusta estos nombres a los de tu tablero de la Fase 5. */
+const KANBAN={'Recibido':'Backlog','En revisión':'Backlog priorizado','Acción en curso':'En ejecución','En verificación':'En verificación','Cerrado con verificación':'Hecho',[URG]:'Control inmediato (fuera del Sprint)'};
+const $=x=>document.getElementById(x);
+let data=[],storageOK=true,openSet=new Set();
+
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function today(){const d=new Date();d.setMinutes(d.getMinutes()-d.getTimezoneOffset());return d.toISOString().slice(0,10)}
+function fmt(t){try{return new Date(t).toLocaleString('es-CO',{dateStyle:'short',timeStyle:'short'})}catch(e){return t}}
+function pc(p){return p==='Alta'?'high':p==='Media'?'med':'low'}
+function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('show'),3800)}
+
+function load(){try{data=JSON.parse(localStorage.getItem(K)||'[]');if(!Array.isArray(data))data=[]}catch(e){data=[]}
+  try{localStorage.setItem(K+'_t','1');localStorage.removeItem(K+'_t')}catch(e){storageOK=false}
+  $('storeWarn').hidden=storageOK}
+function persist(){try{localStorage.setItem(K,JSON.stringify(data))}catch(e){storageOK=false;$('storeWarn').hidden=false}render()}
+
+/* ---------- Registro ---------- */
+function syncUrgent(){const on=$('imminent').checked||$('priority').value==='Alta';$('urgAlert').classList.toggle('show',on)}
+$('imminent').onchange=syncUrgent;$('priority').onchange=syncUrgent;
+function resetDate(){$('date').value=today();$('date').max=today();syncUrgent()}
+$('f').addEventListener('reset',()=>setTimeout(resetDate,0));
+
+$('f').onsubmit=e=>{
+  e.preventDefault();
+  const urgent=$('imminent').checked||$('priority').value==='Alta';
+  const now=new Date().toISOString();
+  const r={id:'AP360-'+Date.now().toString().slice(-6),created:now,area:$('area').value,kind:$('kind').value,hazard:$('hazard').value,priority:$('priority').value,date:$('date').value,place:$('place').value.trim(),desc:$('desc').value.trim(),who:$('who').value.trim(),evidence:$('evidence').value.trim(),urgent,status:urgent?URG:'Recibido',manager:{resp:'',action:'',due:'',criteria:''},log:[{t:now,k:'crea',txt:'Reporte registrado'+(urgent?' y marcado como atención inmediata':'')}]};
+  data.push(r);persist();$('f').reset();
+  toast(urgent?'Reporte registrado como atención inmediata. Avisa de forma directa a tu supervisor.':'Reporte registrado.');
+  go('board');
+};
+
+/* ---------- Navegación ---------- */
+function go(id){
+  document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected',String(t.dataset.id===id)));
+  document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id===id));
+  render();
+}
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>go(b.dataset.id));
+
+/* ---------- Filtros ---------- */
+function initFilters(){
+  $('fStatus').innerHTML='<option value="">Todos</option>'+STATES.map(s=>`<option>${esc(s)}</option>`).join('');
+  const areas=[...$('area').options].map(o=>o.value).filter(Boolean);
+  $('fArea').innerHTML='<option value="">Todas</option>'+areas.map(a=>`<option>${esc(a)}</option>`).join('');
+  ['fStatus','fArea','fPrio'].forEach(i=>$(i).onchange=renderBoard);
+}
+
+/* ---------- Render ---------- */
+function render(){
+  $('total').textContent=data.length;
+  $('new').textContent=data.filter(x=>x.status==='Recibido').length;
+  $('progress').textContent=data.filter(x=>IN_PROGRESS.includes(x.status)).length;
+  $('urgent').textContent=data.filter(x=>x.status===URG).length;
+  $('closed').textContent=data.filter(x=>x.status==='Cerrado con verificación').length;
+  renderBoard();renderPanel();
+}
+
+function ticketHTML(x){
+  const m=x.manager||{};const open=openSet.has(x.id)?' open':'';
+  return `<article class="ticket${x.status===URG?' urgent':''}" data-id="${esc(x.id)}">
+  <div class="thead"><h3>${esc(x.id)} · ${esc(x.area)}: ${esc(x.kind)} ${x.demo?'<span class="tag">Ejemplo</span>':''}</h3>
+  <span class="tag ${pc(x.priority)}">Prioridad ${esc(x.priority)}</span></div>
+  <p><b>Observación:</b> ${esc(x.desc)}<br>
+  <b>Peligro:</b> ${esc(x.hazard)} · <b>Fecha:</b> ${esc(x.date)} · <b>Ubicación:</b> ${esc(x.place||'No indicada')}<br>
+  <b>Reportado por:</b> ${esc(x.who||'Anónimo')} · <b>Evidencia:</b> ${esc(x.evidence||'No indicada')}</p>
+  <div class="gestion">
+    <div class="grid">
+      <div><label for="st-${esc(x.id)}">Estado de seguimiento</label>
+        <select id="st-${esc(x.id)}" data-act="status">${STATES.map(s=>`<option${s===x.status?' selected':''}>${esc(s)}</option>`).join('')}</select>
+        <div class="hint">Columna Kanban sugerida: ${esc(KANBAN[x.status]||'Backlog')}</div></div>
+      <div><label for="rs-${esc(x.id)}">Responsable de la acción</label><input id="rs-${esc(x.id)}" data-f="resp" value="${esc(m.resp)}" placeholder="Ej. Supervisor de soldadura"></div>
+      <div><label for="du-${esc(x.id)}">Fecha límite</label><input id="du-${esc(x.id)}" data-f="due" type="date" value="${esc(m.due)}"></div>
+    </div>
+    <div class="grid" style="margin-top:10px">
+      <div><label for="ac-${esc(x.id)}">Acción preventiva o correctiva</label><textarea id="ac-${esc(x.id)}" data-f="action" style="min-height:64px" placeholder="Qué se hará para controlar el riesgo">${esc(m.action)}</textarea></div>
+      <div><label for="cr-${esc(x.id)}">Criterio de cierre (cómo se verifica)</label><textarea id="cr-${esc(x.id)}" data-f="criteria" style="min-height:64px" placeholder="Ej. Guarda instalada y verificada en inspección">${esc(m.criteria)}</textarea></div>
+    </div>
+    <div class="actions" style="margin-top:10px"><button class="primary" data-act="save">Guardar gestión</button><button data-act="kanban">Copiar tarjeta Kanban</button></div>
+  </div>
+  <details data-id="${esc(x.id)}"${open}><summary>Bitácora de trazabilidad (${(x.log||[]).length})</summary>
+    <ul class="log">${(x.log||[]).slice().reverse().map(l=>`<li><time>${esc(fmt(l.t))}</time>${esc(l.txt)}</li>`).join('')}</ul></details>
+  </article>`;
+}
+
+function renderBoard(){
+  const fs=$('fStatus').value,fa=$('fArea').value,fp=$('fPrio').value;
+  const rank=x=>(x.status===URG?0:1)*10+({Alta:0,Media:1,Baja:2}[x.priority]||3);
+  const list=data.filter(x=>(!fs||x.status===fs)&&(!fa||x.area===fa)&&(!fp||x.priority===fp))
+    .sort((a,b)=>rank(a)-rank(b)||String(b.created).localeCompare(String(a.created)));
+  $('tickets').innerHTML=list.length?list.map(ticketHTML).join(''):
+    `<div class="empty">${data.length?'Ningún reporte coincide con los filtros.':'Aún no hay reportes. Registra una alerta o carga los reportes de ejemplo para visualizar el seguimiento.'}</div>`;
+}
+
+function bars(map,alt){
+  const e=Object.entries(map).sort((a,b)=>b[1]-a[1]);if(!e.length)return '<div class="empty">Sin datos todavía.</div>';
+  const max=Math.max(...e.map(x=>x[1]));
+  return e.map(([k,v])=>`<div class="bar"><span>${esc(k)}</span><div class="track"><i class="${alt?'alt':''}" style="width:${Math.round(v/max*100)}%"></i></div><b>${v}</b></div>`).join('');
+}
+function renderPanel(){
+  const n=data.length,closed=data.filter(x=>x.status==='Cerrado con verificación').length;
+  const urgOpen=data.filter(x=>x.status===URG).length;
+  const times=data.map(x=>{const l=(x.log||[]).find(l=>l.k==='estado'||l.k==='gestion');return l?(new Date(l.t)-new Date(x.created)):null}).filter(v=>v!==null&&v>=0);
+  let avg='—';if(times.length){const h=times.reduce((a,b)=>a+b,0)/times.length/36e5;avg=h<48?h.toFixed(1)+' h':(h/24).toFixed(1)+' días'}
+  $('kpis').innerHTML=`<div class="kpi"><small>Reportes registrados</small><b>${n}</b></div>
+   <div class="kpi"><small>Cerrados con verificación</small><b>${n?Math.round(closed/n*100):0}%</b></div>
+   <div class="kpi"><small>Atención inmediata pendiente</small><b>${urgOpen}</b></div>
+   <div class="kpi"><small>Tiempo medio de primera respuesta</small><b>${avg}</b></div>`;
+  const a={},h={};data.forEach(x=>{a[x.area]=(a[x.area]||0)+1;h[x.hazard]=(h[x.hazard]||0)+1});
+  $('byArea').innerHTML=bars(a,false);$('byHazard').innerHTML=bars(h,true);
+}
+
+/* ---------- Gestión del ticket ---------- */
+function readManager(art){const m={};art.querySelectorAll('[data-f]').forEach(i=>m[i.dataset.f]=i.value.trim());return m}
+function kanbanText(x){
+  const m=x.manager||{};const t=x.desc.length>80?x.desc.slice(0,77)+'…':x.desc;
+  return ['TARJETA KANBAN · '+x.id,'Título: ['+x.hazard+'] '+x.area+' – '+t,'Columna sugerida: '+(KANBAN[x.status]||'Backlog'),'Prioridad: '+x.priority+(x.status===URG?' (atención inmediata)':''),'Responsable: '+(m.resp||'Por asignar'),'Acción preventiva: '+(m.action||'Por definir'),'Fecha límite: '+(m.due||'Por definir'),'Criterio de aceptación: '+(m.criteria||'Por definir'),'Origen: Alerta Preventiva 360 · observado el '+x.date+(x.place?' · '+x.place:'')].join('\n');
+}
+$('tickets').addEventListener('toggle',e=>{const d=e.target;if(d.tagName==='DETAILS'){d.open?openSet.add(d.dataset.id):openSet.delete(d.dataset.id)}},true);
+$('tickets').addEventListener('click',e=>{
+  const b=e.target.closest('button[data-act]');if(!b)return;
+  const art=b.closest('.ticket');const x=data.find(y=>y.id===art.dataset.id);if(!x)return;
+  if(b.dataset.act==='save'){
+    x.manager=readManager(art);
+    x.log.push({t:new Date().toISOString(),k:'gestion',txt:'Gestión actualizada'+(x.manager.resp?' · responsable: '+x.manager.resp:'')+(x.manager.due?' · vence: '+x.manager.due:'')});
+    persist();toast('Gestión guardada.');
+  }
+  if(b.dataset.act==='kanban'){
+    x.manager=readManager(art);persist();
+    $('dlgText').value=kanbanText(x);
+    if($('dlg').showModal)$('dlg').showModal();else toast('Tu navegador no admite esta ventana.');
+  }
+});
+$('tickets').addEventListener('change',e=>{
+  const s=e.target.closest('select[data-act="status"]');if(!s)return;
+  const art=s.closest('.ticket');const x=data.find(y=>y.id===art.dataset.id);if(!x)return;
+  const m=readManager(art);const prev=x.status,next=s.value;
+  if(next==='Cerrado con verificación'&&(!m.resp||!m.action||!m.criteria)){
+    s.value=prev;toast('Para cerrar con verificación completa responsable, acción y criterio de cierre.');return;
+  }
+  x.manager=m;x.status=next;
+  x.log.push({t:new Date().toISOString(),k:'estado',txt:'Estado: '+prev+' → '+next});
+  persist();
+});
+
+/* ---------- Diálogo Kanban ---------- */
+$('dlgClose').onclick=()=>$('dlg').close();
+$('dlgCopy').onclick=()=>{
+  const t=$('dlgText');t.select();
+  const fallback=()=>{try{document.execCommand('copy');toast('Tarjeta copiada.')}catch(e){toast('Selecciona el texto y cópialo con Ctrl+C.')}};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t.value).then(()=>toast('Tarjeta copiada.'),fallback)}else fallback();
+};
+
+/* ---------- Ejemplos, CSV y borrado ---------- */
+function ago(days,hours){return new Date(Date.now()-days*864e5+(hours||0)*36e5).toISOString()}
+function mk(i,created,o){return Object.assign({id:'AP360-EJ0'+i,demo:true,created,date:created.slice(0,10),place:'',who:'',evidence:'',urgent:false,status:'Recibido',manager:{resp:'',action:'',due:'',criteria:''}},o)}
+$('demo').onclick=()=>{
+  if(data.some(x=>x.demo)){toast('Los reportes de ejemplo ya están cargados.');return}
+  const c1=ago(5),c2=ago(4),c3=ago(6),c4=ago(3),c5=ago(9);
+  const ex=[
+   mk(1,c1,{area:'Corte y preparación',kind:'Condición insegura',hazard:'Mecánico',priority:'Alta',place:'Sierra de corte, puesto 1',desc:'La guarda de la sierra de corte fue retirada y el disco queda expuesto durante la operación.',urgent:true,status:URG,log:[{t:c1,k:'crea',txt:'Reporte registrado y marcado como atención inmediata'}]}),
+   mk(2,c2,{area:'Soldadura',kind:'Condición insegura',hazard:'Químico',priority:'Media',place:'Puesto 3',desc:'La extracción localizada de humos de soldadura tiene baja succión y el humo permanece en la zona.',status:'En revisión',log:[{t:c2,k:'crea',txt:'Reporte registrado'},{t:new Date(new Date(c2).getTime()+5*36e5).toISOString(),k:'estado',txt:'Estado: Recibido → En revisión'}]}),
+   mk(3,c3,{area:'Almacén',kind:'Acto inseguro',hazard:'Biomecánico',priority:'Media',place:'Estantería alta',desc:'Se levantan cajas pesadas de forma manual hasta estantes altos sin ayuda mecánica.',status:'Acción en curso',manager:{resp:'Jefe de almacén',action:'Disponer de escalera con plataforma y un carro elevador para cargas mayores a 15 kg.',due:ago(-7).slice(0,10),criteria:'Cargas pesadas movidas solo con ayuda mecánica en tres inspecciones consecutivas.'},log:[{t:c3,k:'crea',txt:'Reporte registrado'},{t:new Date(new Date(c3).getTime()+20*36e5).toISOString(),k:'estado',txt:'Estado: Recibido → Acción en curso'}]}),
+   mk(4,c4,{area:'Logística',kind:'Incidente / casi accidente',hazard:'Caída de objetos / alturas',priority:'Alta',place:'Muelle de carga',desc:'Casi cae una estiba desde el nivel superior al desplazarla con el montacargas.',status:'En verificación',manager:{resp:'Coordinador de logística',action:'Reubicar la estiba, señalizar el límite de altura y capacitar al operador.',due:ago(-3).slice(0,10),criteria:'Estibas almacenadas por debajo del límite señalizado, verificado en recorrido.'},log:[{t:c4,k:'crea',txt:'Reporte registrado'},{t:new Date(new Date(c4).getTime()+3*36e5).toISOString(),k:'estado',txt:'Estado: Recibido → En revisión'},{t:new Date(new Date(c4).getTime()+30*36e5).toISOString(),k:'estado',txt:'Estado: En revisión → En verificación'}]}),
+   mk(5,c5,{area:'Ensamble y montaje',kind:'Condición insegura',hazard:'Locativo / orden y aseo',priority:'Baja',place:'Pasillo de tránsito',desc:'Los cables de las herramientas cruzan el pasillo y generan riesgo de tropiezo.',status:'Cerrado con verificación',manager:{resp:'Supervisor de ensamble',action:'Instalar canaleta y soportes aéreos para los cables.',due:ago(2).slice(0,10),criteria:'Pasillo libre de cables en la inspección de verificación.'},log:[{t:c5,k:'crea',txt:'Reporte registrado'},{t:new Date(new Date(c5).getTime()+8*36e5).toISOString(),k:'estado',txt:'Estado: Recibido → Acción en curso'},{t:ago(2),k:'estado',txt:'Estado: En verificación → Cerrado con verificación'}]})
+  ];
+  data=data.concat(ex);persist();toast('Se cargaron 5 reportes de ejemplo (datos ficticios).');
+};
+function cell(v){v=String(v==null?'':v);if(/^[=+\-@\t\r]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'}
+$('csv').onclick=()=>{
+  if(!data.length){toast('No hay reportes para exportar.');return}
+  const cols=['id','created','area','kind','hazard','priority','date','place','desc','who','evidence','urgent','status','resp','due','action','criteria'];
+  const rows=data.map(r=>cols.map(c=>cell(['resp','due','action','criteria'].includes(c)?(r.manager||{})[c]:r[c])).join(';'));
+  const out=[cols.join(';'),...rows].join('\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+out],{type:'text/csv;charset=utf-8'}));a.download='alertas_preventivas.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),500);
+};
+$('clear').onclick=()=>{
+  if(!data.length){toast('No hay datos para borrar.');return}
+  if(confirm('¿Borrar los reportes de demostración de este navegador?')){data=[];openSet.clear();persist()}
+};
+
+/* ---------- Inicio ---------- */
+initFilters();load();resetDate();render();
+})();
+</script>
+</body>
+</html>
